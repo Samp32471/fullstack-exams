@@ -1,0 +1,8 @@
+[
+  { "id": "cat1",    "title": "CAT 1 — Frontend Fundamentals",       "subtitle": "HTML, CSS, JavaScript · 40 min · 40 marks" },
+  { "id": "cat2",    "title": "CAT 2 — Node.js Backend Fundamentals","subtitle": "Node.js, Express, Git · 40 min · 40 marks" },
+  { "id": "cat3",    "title": "CAT 3 — Full-Stack Integration",      "subtitle": "APIs, HTTP, CORS, Git collaboration · 40 min · 40 marks" },
+  { "id": "db-cat1", "title": "DB CAT 1 — PostgreSQL Fundamentals",  "subtitle": "SQL, keys, normalization, ACID · 40 min · 40 marks" },
+  { "id": "db-cat2", "title": "DB CAT 2 — PostgreSQL Advanced",      "subtitle": "Indexes, isolation, JOINs, EXPLAIN · 40 min · 40 marks" },
+  { "id": "final",   "title": "FINAL — Comprehensive",               "subtitle": "HTML, CSS, JS, Node.js, PostgreSQL, Git · 3 hr 30 min · 100 marks" }
+]

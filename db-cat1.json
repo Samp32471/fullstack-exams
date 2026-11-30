@@ -1,0 +1,56 @@
+{
+  "examId": "db-cat1",
+  "title": "DB CAT 1 — PostgreSQL Fundamentals",
+  "subtitle": "SQL, keys, normalization, ACID · 40 minutes · 40 marks",
+  "durationMinutes": 40,
+  "totalMarks": 40,
+  "instructions": [
+    "Answer all questions. For SQL questions, write syntactically valid PostgreSQL."
+  ],
+  "sections": [
+    {
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "10 marks · 2 marks each",
+      "questions": [
+        { "id": "a1", "question": "What is the purpose of a primary key?", "options": ["Link rows to another table.", "Uniquely identify each row in a table.", "Enforce column order.", "Automatically back up data."] },
+        { "id": "a2", "question": "Which constraint ensures that a value in one table matches a row in another table?", "options": ["UNIQUE", "NOT NULL", "FOREIGN KEY", "CHECK"] },
+        { "id": "a3", "question": "Which SQL statement retrieves rows from a table?", "options": ["INSERT", "UPDATE", "SELECT", "DELETE"] },
+        { "id": "a4", "question": "Which PostgreSQL type is generally preferred for short strings that need a length limit?", "options": ["TEXT", "VARCHAR(n)", "CHAR", "UUID"] },
+        { "id": "a5", "question": "In SQL, how is NULL treated in a WHERE clause comparison?", "options": ["col = NULL matches rows with null.", "col IS NULL must be used to test for null.", "NULL equals 0.", "NULL always errors."] }
+      ]
+    },
+    {
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "10 marks · 5 marks each",
+      "questions": [
+        { "id": "b1", "question": "Explain the difference between a primary key and a foreign key. Give a small example using users and posts tables.", "rows": 5, "marks": 5 },
+        { "id": "b2", "question": "Briefly explain normalization in the context of 1NF and 2NF. Why is normalizing a database useful?", "rows": 5, "marks": 5 }
+      ]
+    },
+    {
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application",
+      "marksLine": "10 marks",
+      "scenario": "Given these tables:\n\n  users(id SERIAL PRIMARY KEY, name TEXT, email TEXT UNIQUE);\n  posts(id SERIAL PRIMARY KEY, user_id INT REFERENCES users(id), title TEXT, created_at TIMESTAMP);\n\nWrite SQL for each part.",
+      "parts": [
+        { "id": "c1", "label": "(a) Return all users ordered by name ascending.", "rows": 3, "marks": 2 },
+        { "id": "c2", "label": "(b) Return all posts by the user whose email = 'a@b.com'.", "rows": 4, "marks": 3 },
+        { "id": "c3", "label": "(c) Return each user's name and the count of their posts, ordered by count descending.", "rows": 6, "marks": 5 }
+      ]
+    },
+    {
+      "id": "D",
+      "type": "essay",
+      "title": "Section D — Long Answer",
+      "marksLine": "10 marks",
+      "prompts": [
+        { "id": "d1", "prompt": "Explain the ACID properties of database transactions. For each property: name it, explain what it guarantees in one or two sentences, and give one realistic scenario where violating that property would cause problems (e.g., a bank transfer).", "rows": 16, "marks": 10 }
+      ]
+    }
+  ]
+}

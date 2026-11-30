@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-Stack Development — Exam Runner</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#1b2430; --muted:#5b6b7c;
+    --line:#dde3e9; --accent:#1d4ed8; --accent-ink:#fff;
+    --warn:#92400e; --warn-bg:#fff7e6; --danger:#b91c1c; --danger-bg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 120px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+  h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+  h2{font-size:19px;margin:32px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:0;padding-top:0}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .marks{color:var(--muted);font-weight:500;font-size:14px}
+  .instr{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted)}
+  .error{color:var(--danger);font-size:14px}
+  .notice{background:var(--warn-bg);border:1px solid #f3d9a4;border-radius:10px;
+          padding:14px 18px;margin:0 0 20px}
+  .notice ul{margin:8px 0 0;padding-left:20px}
+  .notice li{margin:4px 0}
+  .scenario-box{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;
+                padding:14px 18px;margin:0 0 14px;white-space:pre-line}
+  label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  input[type=text]{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);
+                   border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,textarea:focus{outline:2px solid #bfd3ff;border-color:var(--accent)}
+  textarea{width:100%;padding:12px 14px;font:inherit;font-size:15px;border:1px solid var(--line);
+           border-radius:8px;resize:vertical;background:#fff;color:var(--ink)}
+  button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:12px 20px;border:1px solid transparent}
+  button.primary{background:var(--accent);color:var(--accent-ink)}
+  button.primary:hover{background:#1740b8}
+  button.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  button.ghost:hover{background:#f7f9fb}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .q{margin:0 0 22px}
+  .qtext{margin:0 0 10px;font-weight:600;white-space:pre-line}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;
+       border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;margin:0}
+  .opt:hover{background:#f7f9fb}
+  .opt input{margin-top:3px}
+  .optblock{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+  .optblock .opt{margin:0 0 8px;border:0;padding:0;font-size:16px;font-weight:700}
+  .optblock .opt:hover{background:transparent}
+  .optblock .qtext{font-weight:400;font-size:15px;color:var(--ink);margin:0;white-space:pre-line}
+  .exam-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px 20px;
+            align-items:center;justify-content:space-between;background:#fff;
+            border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:18px}
+  .exam-bar .label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}
+  .timer.low{color:var(--danger)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#eef2f7;
+         font-weight:700;font-size:14px}
+  .badge.warn{background:var(--warn-bg);color:var(--warn)}
+  .badge.danger{background:var(--danger-bg);color:var(--danger)}
+  .footer-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+              background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:20px}
+  .confirm{border-color:#f3d9a4;background:var(--warn-bg);margin-top:16px}
+  .banner{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100;
+          max-width:min(92vw,560px);padding:12px 18px;border-radius:10px;font-weight:600;
+          box-shadow:0 8px 24px rgba(15,25,40,.16)}
+  .banner.warning{background:#fff7e6;color:var(--warn);border:1px solid #f3d9a4}
+  .banner.danger{background:var(--danger-bg);color:var(--danger);border:1px solid #f5c2c2}
+  #receiptJson{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#0f1720;color:#e6edf3}
+  .kvs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px;font-size:15px}
+  .kvs dt{color:var(--muted);font-weight:600}
+  .kvs dd{margin:0}
+  .picker-list{display:grid;gap:10px;margin-top:16px}
+  .exam-card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;
+             text-decoration:none;color:var(--ink);background:#fff}
+  .exam-card:hover{background:#f7f9fb;border-color:var(--accent)}
+  .exam-card h3{margin:0 0 4px;font-size:17px;color:var(--accent)}
+  .exam-card p{margin:0}
+  @media (max-width:560px){ .exam-bar{position:static} h1{font-size:21px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ PICKER ============ -->
+  <section id="pickerScreen" class="card" hidden>
+    <h1>Available exams</h1>
+    <p class="sub">Select an exam to begin. Each exam is timed and monitored.</p>
+    <div id="pickerList" class="picker-list"><p class="small">Loading exams…</p></div>
+  </section>
+
+  <!-- ============ START ============ -->
+  <section id="startScreen" class="card" hidden>
+    <h1 id="examTitle">Exam</h1>
+    <p class="sub" id="examSubtitle"></p>
+
+    <div class="notice">
+      <strong>Before you begin — read this</strong>
+      <ul id="stdInstructions">
+        <li>The exam submits automatically when time is up.</li>
+        <li>This window is monitored. Switching tabs or apps, leaving fullscreen, or opening developer tools are recorded as <strong>integrity violations</strong>. <strong>3 violations ends your exam.</strong></li>
+        <li>Right-click, copy, paste, refresh, printing, and browser back/forward are disabled.</li>
+        <li>Do not close this tab. Answers are saved as you type, and the timer continues.</li>
+        <li>Best used on a desktop or laptop with a reliable connection.</li>
+      </ul>
+      <ul id="examInstructions"></ul>
+    </div>
+
+    <label for="nameInput">Full name / Student ID</label>
+    <input id="nameInput" type="text" autocomplete="off" spellcheck="false"
+           placeholder="e.g. Amina Yusuf – STU2024/1042">
+    <p id="startError" class="error" hidden>Please enter your name or student ID to begin.</p>
+    <p style="margin:16px 0 0"><button id="startBtn" class="primary">Start Exam</button></p>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section id="resumeScreen" class="card" hidden>
+    <h1>Resume your exam</h1>
+    <p class="sub" id="resumeSub"></p>
+    <dl class="kvs">
+      <dt>Candidate</dt><dd id="resumeName"></dd>
+      <dt>Time remaining</dt><dd id="resumeTime"></dd>
+    </dl>
+    <button id="resumeBtn" class="primary">Resume exam</button>
+    <button id="abandonBtn" class="ghost">Abandon and start over</button>
+  </section>
+
+  <!-- ============ ERROR ============ -->
+  <section id="errorScreen" class="card" hidden>
+    <h1>Unable to load the exam</h1>
+    <p class="sub" id="errorMessage"></p>
+    <p class="small">If you opened this page by double-clicking the file, serve it over HTTP instead (GitHub Pages, or a local server such as <code>npx serve</code>).</p>
+    <p><a href="./" class="small">Back to exam picker</a></p>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="examScreen" hidden>
+    <header class="exam-bar">
+      <div><span class="label">Candidate</span><br><span id="barName"></span></div>
+      <div><span class="label">Time left</span><br><span id="timer" class="timer" aria-live="polite">--:--</span></div>
+      <div><span class="label">Violations</span><br><span id="violCount" class="badge">0 / 3</span></div>
+    </header>
+
+    <main id="examBody" class="card">
+      <h1 id="bodyTitle"></h1>
+      <p class="sub" id="bodySub"></p>
+      <div id="sectionsWrap"></div>
+    </main>
+
+    <div class="footer-bar">
+      <span class="label" id="answeredCount"></span>
+      <button id="submitBtn" class="primary">Submit exam</button>
+    </div>
+
+    <div id="submitPanel" class="card confirm" hidden>
+      <p id="submitPanelText"></p>
+      <p style="margin:0">
+        <button id="confirmSubmit" class="primary">Submit anyway</button>
+        <button id="cancelSubmit" class="ghost">Keep working</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RECEIPT ============ -->
+  <section id="receiptScreen" class="card" hidden>
+    <h1 id="receiptTitle">Exam submitted</h1>
+    <p class="sub" id="receiptSub"></p>
+    <dl class="kvs" id="receiptSummary"></dl>
+    <p id="uploadStatus" class="small"></p>
+    <label for="receiptJson">Submission record (JSON)</label>
+    <textarea id="receiptJson" rows="16" readonly></textarea>
+    <p style="margin:16px 0 0">
+      <button id="downloadBtn" class="primary">Download submission file</button>
+      <button id="copyBtn" class="ghost">Copy JSON</button>
+    </p>
+    <p class="small">Download the file and submit it through the channel specified by your instructor. Do not close this page until the file is saved.</p>
+  </section>
+
+</div>
+
+<div id="banner" class="banner" hidden></div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   1. CONFIG
+   ===================================================================== */
+const CONFIG = {
+  MAX_VIOLATIONS: 3,
+  VIOLATION_DEBOUNCE_MS: 1200,
+  BLOCK_PASTE_IN_TEXTAREAS: true,
+  SUBMIT_URL: ""
+};
+
+/* =====================================================================
+   2. STATE
+   ===================================================================== */
+const state = {
+  exam: null,
+  name: "",
+  startedAt: null,
+  deadlineTs: null,
+  violations: []
+};
+
+let RENDERED_MCQ = [];
+let lockdownActive = false;
+let finalized = false;
+let fullscreenWorks = false;
+let lastViolationTs = 0;
+let timerHandle = null;
+let bannerTimer = null;
+
+const LS = { active: "", answers: "", final: "" };
+
+function initLSKeys(examId) {
+  LS.active = "fs_exam_active_" + examId;
+  LS.answers = "fs_exam_answers_" + examId;
+  LS.final = "fs_exam_final_" + examId;
+}
+
+/* =====================================================================
+   3. UTILITIES
+   ===================================================================== */
+function hashString(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle(arr, rnd) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function seedFor(sectionId) {
+  return hashString(state.name + "|" + state.startedAt + "|" + sectionId) >>> 0;
+}
+
+function fmtClock(msLeft) {
+  const s = Math.max(0, Math.ceil(msLeft / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+function showBanner(message, kind, ms) {
+  const b = document.getElementById("banner");
+  b.textContent = message;
+  b.className = "banner " + (kind || "warning");
+  b.hidden = false;
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { b.hidden = true; }, ms || 5000);
+}
+
+function guardsActive() {
+  return lockdownActive && !finalized;
+}
+
+function hideAll() {
+  ["pickerScreen", "startScreen", "resumeScreen", "errorScreen", "examScreen", "receiptScreen"]
+    .forEach(id => { document.getElementById(id).hidden = true; });
+}
+
+/* =====================================================================
+   4. DYNAMIC SECTION RENDERING
+   ===================================================================== */
+function renderSections() {
+  const wrap = document.getElementById("sectionsWrap");
+  wrap.textContent = "";
+  RENDERED_MCQ = [];
+
+  state.exam.sections.forEach(section => {
+    const sEl = document.createElement("section");
+    sEl.className = "exam-section";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = section.title;
+    if (section.marksLine) {
+      const m = document.createElement("span");
+      m.className = "marks";
+      m.textContent = "(" + section.marksLine + ")";
+      h2.appendChild(document.createTextNode(" "));
+      h2.appendChild(m);
+    }
+    sEl.appendChild(h2);
+
+    if (section.instructions) {
+      const p = document.createElement("p");
+      p.className = "instr";
+      p.textContent = section.instructions;
+      sEl.appendChild(p);
+    }
+
+    if (section.scenario) {
+      const box = document.createElement("div");
+      box.className = "scenario-box";
+      box.textContent = section.scenario;
+      sEl.appendChild(box);
+    }
+
+    const rnd = mulberry32(seedFor(section.id));
+
+    switch (section.type) {
+      case "mcq":         renderMcq(sEl, section, rnd); break;
+      case "short":       renderShort(sEl, section); break;
+      case "scenario":    renderScenarioParts(sEl, section); break;
+      case "essay":       renderEssay(sEl, section); break;
+      case "choice-essay":renderChoiceEssay(sEl, section); break;
+      default:            console.warn("Unknown section type:", section.type);
+    }
+
+    wrap.appendChild(sEl);
+  });
+}
+
+function renderMcq(sEl, section, rnd) {
+  const questions = section.shuffle === false
+    ? section.questions.slice()
+    : seededShuffle(section.questions, rnd);
+
+  questions.forEach((q, qi) => {
+    const options = section.shuffleOptions === false
+      ? q.options.slice()
+      : seededShuffle(q.options, rnd);
+
+    RENDERED_MCQ.push({ id: q.id, question: q.question, options: options });
+
+    const block = document.createElement("div");
+    block.className = "q";
+
+    const qt = document.createElement("p");
+    qt.className = "qtext";
+    qt.textContent = (qi + 1) + ". " + q.question;
+    block.appendChild(qt);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+
+    options.forEach((opt, oi) => {
+      const letter = String.fromCharCode(65 + oi);
+      const label = document.createElement("label");
+      label.className = "opt";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = q.id;
+      input.value = letter;
+      input.dataset.optionText = opt;
+      label.appendChild(input);
+
+      const span = document.createElement("span");
+      span.textContent = letter + ". " + opt;
+      label.appendChild(span);
+
+      opts.appendChild(label);
+    });
+
+    block.appendChild(opts);
+    sEl.appendChild(block);
+  });
+}
+
+function renderShort(sEl, section) {
+  section.questions.forEach((q, i) => {
+    const block = document.createElement("div");
+    block.className = "q";
+
+    const p = document.createElement("p");
+    p.className = "qtext";
+    p.textContent = (i + 1) + ". " + q.question;
+    block.appendChild(p);
+
+    const ta = document.createElement("textarea");
+    ta.rows = q.rows || 4;
+    ta.spellcheck = true;
+    ta.dataset.answer = q.id;
+    block.appendChild(ta);
+
+    sEl.appendChild(block);
+  });
+}
+
+function renderScenarioParts(sEl, section) {
+  section.parts.forEach(part => {
+    const block = document.createElement("div");
+    block.className = "q";
+
+    if (part.label) {
+      const lp = document.createElement("p");
+      lp.className = "qtext";
+      lp.textContent = part.label;
+      block.appendChild(lp);
+    }
+    if (part.prompt) {
+      const pp = document.createElement("p");
+      pp.className = "qtext";
+      pp.style.fontWeight = "400";
+      pp.textContent = part.prompt;
+      block.appendChild(pp);
+    }
+
+    const ta = document.createElement("textarea");
+    ta.rows = part.rows || 4;
+    ta.dataset.answer = part.id;
+    block.appendChild(ta);
+
+    sEl.appendChild(block);
+  });
+}
+
+function renderEssay(sEl, section) {
+  section.prompts.forEach(p => {
+    const block = document.createElement("div");
+    block.className = "q";
+
+    const pp = document.createElement("p");
+    pp.className = "qtext";
+    pp.style.fontWeight = "400";
+    pp.textContent = p.prompt;
+    block.appendChild(pp);
+
+    const ta = document.createElement("textarea");
+    ta.rows = p.rows || 12;
+    ta.dataset.answer = p.id;
+    block.appendChild(ta);
+
+    sEl.appendChild(block);
+  });
+}
+
+function renderChoiceEssay(sEl, section) {
+  section.options.forEach(opt => {
+    const block = document.createElement("div");
+    block.className = "optblock";
+
+    const label = document.createElement("label");
+    label.className = "opt";
+
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = section.id + "_choice";
+    input.value = opt.id;
+    label.appendChild(input);
+
+    const span = document.createElement("span");
+    span.textContent = opt.title;
+    label.appendChild(span);
+
+    block.appendChild(label);
+
+    const p = document.createElement("p");
+    p.className = "qtext";
+    p.textContent = opt.text;
+    block.appendChild(p);
+
+    sEl.appendChild(block);
+  });
+
+  const ta = document.createElement("textarea");
+  ta.id = section.id + "_answer";
+  ta.rows = 12;
+  ta.dataset.answer = section.id + "_answer";
+  ta.placeholder = "Select an option above, then write your answer here.";
+  ta.style.marginTop = "8px";
+  sEl.appendChild(ta);
+}
+
+function updateChoicePlaceholders() {
+  state.exam.sections.filter(s => s.type === "choice-essay").forEach(section => {
+    const radio = document.querySelector('input[name="' + section.id + '_choice"]:checked');
+    const ta = document.getElementById(section.id + "_answer");
+    if (!ta) return;
+    if (radio) {
+      const opt = section.options.find(o => o.id === radio.value);
+      ta.placeholder = "Write your answer to: " + (opt ? opt.title : radio.value);
+    } else {
+      ta.placeholder = "Select an option above, then write your answer here.";
+    }
+  });
+}
+
+/* =====================================================================
+   5. COLLECT / PERSIST / RESTORE
+   ===================================================================== */
+function collectAnswers() {
+  const mcq = RENDERED_MCQ.map((q, i) => {
+    const el = document.querySelector('input[name="' + q.id + '"]:checked');
+    return {
+      id: q.id,
+      number: i + 1,
+      question: q.question,
+      optionsShown: q.options,
+      selected: el ? el.value : null,
+      selectedText: el ? el.dataset.optionText : null
+    };
+  });
+
+  const written = {};
+  document.querySelectorAll('[data-answer]').forEach(el => {
+    written[el.dataset.answer] = el.value;
+  });
+
+  const choices = {};
+  state.exam.sections.filter(s => s.type === "choice-essay").forEach(section => {
+    const radio = document.querySelector('input[name="' + section.id + '_choice"]:checked');
+    choices[section.id] = radio ? radio.value : null;
+  });
+
+  return { mcq: mcq, written: written, choices: choices };
+}
+
+function persistAnswers() {
+  try { localStorage.setItem(LS.answers, JSON.stringify(collectAnswers())); } catch (e) {}
+}
+
+function persistActive() {
+  try {
+    localStorage.setItem(LS.active, JSON.stringify({
+      name: state.name,
+      startedAt: state.startedAt,
+      deadlineTs: state.deadlineTs,
+      violations: state.violations
+    }));
+  } catch (e) {}
+}
+
+function restoreAnswers() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS.answers) || "null"); } catch (e) {}
+  if (!saved) return;
+
+  (saved.mcq || []).forEach(item => {
+    if (!item.selected) return;
+    const el = document.querySelector('input[name="' + item.id + '"][value="' + item.selected + '"]');
+    if (el) el.checked = true;
+  });
+
+  Object.keys(saved.written || {}).forEach(k => {
+    const el = document.querySelector('[data-answer="' + k + '"]');
+    if (el && saved.written[k]) el.value = saved.written[k];
+  });
+
+  Object.keys(saved.choices || {}).forEach(sectionId => {
+    const optId = saved.choices[sectionId];
+    if (!optId) return;
+    const el = document.querySelector('input[name="' + sectionId + '_choice"][value="' + optId + '"]');
+    if (el) el.checked = true;
+  });
+
+  updateChoicePlaceholders();
+}
+
+function countProgress() {
+  const answers = collectAnswers();
+  let answered = 0, total = 0;
+
+  answers.mcq.forEach(m => { total++; if (m.selected) answered++; });
+
+  state.exam.sections.forEach(section => {
+    if (section.type === "short") {
+      section.questions.forEach(q => {
+        total++; if ((answers.written[q.id] || "").trim()) answered++;
+      });
+    } else if (section.type === "scenario") {
+      section.parts.forEach(p => {
+        total++; if ((answers.written[p.id] || "").trim()) answered++;
+      });
+    } else if (section.type === "essay") {
+      section.prompts.forEach(p => {
+        total++; if ((answers.written[p.id] || "").trim()) answered++;
+      });
+    } else if (section.type === "choice-essay") {
+      total++;
+      const hasText = (answers.written[section.id + "_answer"] || "").trim().length > 0;
+      if (answers.choices[section.id] && hasText) answered++;
+    }
+  });
+
+  return { answered: answered, total: total, unanswered: total - answered };
+}
+
+function updateProgress() {
+  const p = countProgress();
+  document.getElementById("answeredCount").textContent =
+    "Answered " + p.answered + " of " + p.total + " items";
+}
+
+/* =====================================================================
+   6. TIMER
+   ===================================================================== */
+function startTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  tick();
+  timerHandle = setInterval(tick, 250);
+}
+
+function tick() {
+  if (finalized) return;
+  const msLeft = state.deadlineTs - Date.now();
+  const el = document.getElementById("timer");
+  el.textContent = fmtClock(msLeft);
+  el.classList.toggle("low", msLeft < 5 * 60 * 1000);
+
+  if (msLeft <= 0) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    finalizeExam({ auto: true, reason: "Time expired — exam submitted automatically." });
+  }
+}
+
+/* =====================================================================
+   7. VIOLATIONS
+   ===================================================================== */
+function renderViolationCount() {
+  const el = document.getElementById("violCount");
+  const n = state.violations.length;
+  el.textContent = n + " / " + CONFIG.MAX_VIOLATIONS;
+  el.className = "badge" + (n === 0 ? "" : n >= CONFIG.MAX_VIOLATIONS - 1 ? " danger" : " warn");
+}
+
+function registerViolation(type, message) {
+  if (!guardsActive()) return;
+  const now = Date.now();
+  if (now - lastViolationTs < CONFIG.VIOLATION_DEBOUNCE_MS) return;
+  lastViolationTs = now;
+
+  state.violations.push({
+    ts: new Date(now).toISOString(),
+    type: type,
+    timeRemainingMs: Math.max(0, state.deadlineTs - now)
+  });
+  persistActive();
+  renderViolationCount();
+
+  const remaining = CONFIG.MAX_VIOLATIONS - state.violations.length;
+  if (remaining <= 0) {
+    finalizeExam({
+      auto: true,
+      reason: "Exam terminated after " + CONFIG.MAX_VIOLATIONS + " integrity violations."
+    });
+    return;
+  }
+  showBanner(message + " Violation " + state.violations.length + " of " + CONFIG.MAX_VIOLATIONS + ".", "warning", 6000);
+}
+
+/* =====================================================================
+   8. GUARDS
+   ===================================================================== */
+function installGuards() {
+  document.addEventListener("visibilitychange", () => {
+    if (guardsActive() && document.visibilityState === "hidden") {
+      registerViolation("tab_hidden", "You switched tabs or minimised the window.");
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    if (guardsActive()) registerViolation("window_blur", "The exam window lost focus.");
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    if (guardsActive() && fullscreenWorks && !document.fullscreenElement) {
+      registerViolation("fullscreen_exit", "You left fullscreen mode.");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!guardsActive()) return;
+    const k = e.key;
+    const ctrl = e.ctrlKey || e.metaKey;
+    const blocked =
+      k === "F5" || k === "F12" ||
+      (ctrl && (k === "r" || k === "R")) ||
+      (ctrl && e.shiftKey && /^[ricjkm]$/i.test(k)) ||
+      (e.metaKey && e.altKey && /^[ijcu]$/i.test(k)) ||
+      (ctrl && /^[ups]$/i.test(k)) ||
+      (ctrl && (k === "w" || k === "W"));
+    if (blocked) {
+      e.preventDefault(); e.stopPropagation();
+      showBanner("That action is disabled during the exam.", "warning");
+    }
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    if (!guardsActive()) return;
+    const t = e.target;
+    const editable = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    if (!editable) {
+      e.preventDefault();
+      showBanner("Right-click is disabled during the exam.", "warning");
+    }
+  });
+
+  ["copy", "cut", "paste"].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+      if (!guardsActive()) return;
+      const t = e.target;
+      const isTextarea = t && t.tagName === "TEXTAREA";
+      const isInput = t && t.tagName === "INPUT";
+      if (isInput) return;
+      if (evt === "paste" && isTextarea && !CONFIG.BLOCK_PASTE_IN_TEXTAREAS) return;
+      if ((evt === "copy" || evt === "cut") && isTextarea) return;
+      e.preventDefault();
+      showBanner("Copy, cut and paste are disabled during the exam.", "warning");
+    });
+  });
+
+  document.addEventListener("selectstart", (e) => {
+    if (!guardsActive()) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    e.preventDefault();
+  });
+
+  window.addEventListener("popstate", () => {
+    if (!guardsActive()) return;
+    history.pushState(null, "", location.href);
+    showBanner("Browser navigation is disabled during the exam.", "warning");
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (!guardsActive()) return;
+    e.preventDefault();
+    e.returnValue = "";
+    return "";
+  });
+
+  // Delegated autosave for all inputs/textareas inside the exam body
+  document.addEventListener("input", (e) => {
+    if (!finalized || !guardsActive()) return;
+    if (e.target.closest && e.target.closest("#examBody")) {
+      persistAnswers();
+      updateProgress();
+    }
+  });
+  document.addEventListener("change", (e) => {
+    if (!finalized || !guardsActive()) return;
+    if (e.target.closest && e.target.closest("#examBody")) {
+      if (e.target.name && e.target.name.endsWith("_choice")) updateChoicePlaceholders();
+      persistAnswers();
+      updateProgress();
+    }
+  });
+}
+
+/* =====================================================================
+   9. FULLSCREEN
+   ===================================================================== */
+async function tryEnterFullscreen() {
+  try {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+      fullscreenWorks = true;
+    }
+  } catch (err) {
+    fullscreenWorks = false;
+  }
+}
+
+/* =====================================================================
+   10. BEGIN EXAM
+   ===================================================================== */
+async function beginExam(opts) {
+  state.name = opts.name;
+  state.startedAt = opts.startedAt;
+  state.deadlineTs = opts.deadlineTs;
+  state.violations = opts.violations || [];
+
+  document.getElementById("barName").textContent = state.name;
+  document.getElementById("bodyTitle").textContent = state.exam.title;
+  document.getElementById("bodySub").textContent = state.exam.subtitle || "";
+
+  renderSections();
+  restoreAnswers();
+  updateChoicePlaceholders();
+  renderViolationCount();
+  updateProgress();
+
+  hideAll();
+  document.getElementById("examScreen").hidden = false;
+
+  lockdownActive = true;
+  persistActive();
+
+  history.pushState(null, "", location.href);
+  startTimer();
+
+  if (!document.fullscreenElement) await tryEnterFullscreen();
+}
+
+/* =====================================================================
+   11. FINALISE
+   ===================================================================== */
+async function finalizeExam(opts) {
+  opts = opts || {};
+  if (finalized) return;
+  finalized = true;
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+
+  const answers = collectAnswers();
+  const record = {
+    examId: state.exam.examId,
+    exam: state.exam.title,
+    totalMarks: state.exam.totalMarks,
+    candidate: state.name,
+    startedAt: state.startedAt,
+    submittedAt: new Date().toISOString(),
+    durationUsedMs: Date.now() - new Date(state.startedAt).getTime(),
+    durationLimitMinutes: state.exam.durationMinutes,
+    autoSubmitted: !!opts.auto,
+    reason: opts.reason || "Submitted by candidate",
+    integrityViolations: state.violations,
+    violationCount: state.violations.length,
+    answers: answers
+  };
+
+  try {
+    localStorage.setItem(LS.final, JSON.stringify(record));
+    localStorage.removeItem(LS.active);
+    localStorage.removeItem(LS.answers);
+  } catch (e) {}
+
+  document.querySelectorAll("#examBody input, #examBody textarea, #submitBtn, #confirmSubmit, #cancelSubmit")
+    .forEach(el => { el.disabled = true; });
+
+  if (document.fullscreenElement) {
+    try { await document.exitFullscreen(); } catch (e) {}
+  }
+
+  showReceipt(record, opts.auto, opts.reason);
+
+  if (CONFIG.SUBMIT_URL) {
+    const status = document.getElementById("uploadStatus");
+    status.textContent = "Uploading submission…";
+    try {
+      const res = await fetch(CONFIG.SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+      status.textContent = res.ok
+        ? "Uploaded to the server successfully. Keep the downloaded file as a backup."
+        : "Upload failed (HTTP " + res.status + "). Download the file and send it to your instructor.";
+    } catch (err) {
+      status.textContent = "Upload failed (network error). Download the file and send it to your instructor.";
+    }
+  }
+}
+
+function showReceipt(record, auto, reason) {
+  hideAll();
+  document.getElementById("receiptScreen").hidden = false;
+  document.getElementById("receiptTitle").textContent =
+    auto ? "Exam ended automatically" : "Exam submitted";
+  document.getElementById("receiptSub").textContent =
+    auto ? (reason || "") : "Your answers and monitoring log are recorded below.";
+
+  const dl = document.getElementById("receiptSummary");
+  dl.textContent = "";
+  const rows = [
+    ["Exam", record.exam],
+    ["Candidate", record.candidate],
+    ["Submitted", new Date(record.submittedAt).toLocaleString()],
+    ["Time used", Math.round(record.durationUsedMs / 60000) + " min of " + record.durationLimitMinutes + " min"],
+    ["Integrity violations", String(record.violationCount)]
+  ];
+  rows.forEach(pair => {
+    const dt = document.createElement("dt"); dt.textContent = pair[0];
+    const dd = document.createElement("dd"); dd.textContent = pair[1];
+    dl.appendChild(dt); dl.appendChild(dd);
+  });
+  if (record.violationCount > 0) {
+    const dt = document.createElement("dt"); dt.textContent = "Violation log";
+    const dd = document.createElement("dd");
+    dd.textContent = record.integrityViolations
+      .map(v => v.type + " @ " + new Date(v.ts).toLocaleTimeString()).join("; ");
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+
+  document.getElementById("receiptJson").value = JSON.stringify(record, null, 2);
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   12. START / RESUME SCREENS
+   ===================================================================== */
+function setupStartScreen() {
+  document.getElementById("examTitle").textContent = state.exam.title;
+  document.getElementById("examSubtitle").textContent = state.exam.subtitle || "";
+
+  const customList = document.getElementById("examInstructions");
+  customList.textContent = "";
+  (state.exam.instructions || []).forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    customList.appendChild(li);
+  });
+}
+
+function showResume(active) {
+  document.getElementById("resumeName").textContent = active.name;
+  document.getElementById("resumeTime").textContent =
+    fmtClock(active.deadlineTs - Date.now()) + " remaining";
+  document.getElementById("resumeSub").textContent =
+    state.exam.title + " — session in progress.";
+  hideAll();
+  document.getElementById("resumeScreen").hidden = false;
+}
+
+/* =====================================================================
+   13. PICKER
+   ===================================================================== */
+async function showPicker() {
+  hideAll();
+  document.getElementById("pickerScreen").hidden = false;
+
+  const list = document.getElementById("pickerList");
+  list.textContent = "";
+  const loading = document.createElement("p");
+  loading.className = "small";
+  loading.textContent = "Loading exams…";
+  list.appendChild(loading);
+
+  try {
+    const res = await fetch("exams/manifest.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const manifest = await res.json();
+    list.textContent = "";
+    manifest.forEach(exam => {
+      const a = document.createElement("a");
+      a.className = "exam-card";
+      a.href = "?exam=" + encodeURIComponent(exam.id);
+      const h3 = document.createElement("h3");
+      h3.textContent = exam.title;
+      a.appendChild(h3);
+      if (exam.subtitle) {
+        const p = document.createElement("p");
+        p.className = "small";
+        p.textContent = exam.subtitle;
+        a.appendChild(p);
+      }
+      list.appendChild(a);
+    });
+  } catch (err) {
+    list.textContent = "";
+    const p = document.createElement("p");
+    p.className = "error";
+    p.textContent = "Could not load exams/manifest.json (" + err.message + ").";
+    list.appendChild(p);
+  }
+}
+
+function showError(message) {
+  hideAll();
+  document.getElementById("errorScreen").hidden = false;
+  document.getElementById("errorMessage").textContent = message;
+}
+
+/* =====================================================================
+   14. UI WIRING
+   ===================================================================== */
+document.getElementById("startBtn").addEventListener("click", () => {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) { document.getElementById("startError").hidden = false; return; }
+  document.getElementById("startError").hidden = true;
+  const now = new Date();
+  beginExam({
+    name: name,
+    startedAt: now.toISOString(),
+    deadlineTs: now.getTime() + state.exam.durationMinutes * 60000,
+    violations: []
+  });
+});
+
+document.getElementById("resumeBtn").addEventListener("click", () => {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS.active) || "null"); } catch (e) {}
+  if (!saved) { location.reload(); return; }
+  beginExam({
+    name: saved.name,
+    startedAt: saved.startedAt,
+    deadlineTs: saved.deadlineTs,
+    violations: saved.violations || []
+  });
+});
+
+document.getElementById("abandonBtn").addEventListener("click", () => {
+  [LS.active, LS.answers, LS.final].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
+});
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+  const p = countProgress();
+  if (p.unanswered === 0) {
+    finalizeExam({ auto: false, reason: "Submitted by candidate" });
+    return;
+  }
+  document.getElementById("submitPanelText").textContent =
+    "You have " + p.unanswered + " unanswered item" + (p.unanswered === 1 ? "" : "s") +
+    ". Unanswered items score zero. Submit anyway?";
+  document.getElementById("submitPanel").hidden = false;
+});
+
+document.getElementById("confirmSubmit").addEventListener("click", () => {
+  document.getElementById("submitPanel").hidden = true;
+  finalizeExam({ auto: false, reason: "Submitted by candidate (with unanswered items)" });
+});
+
+document.getElementById("cancelSubmit").addEventListener("click", () => {
+  document.getElementById("submitPanel").hidden = true;
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  const data = document.getElementById("receiptJson").value;
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safe = (state.name || "candidate").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  const id = state.exam ? state.exam.examId : "exam";
+  a.href = url;
+  a.download = "exam-submission-" + id + "-" + safe + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const ta = document.getElementById("receiptJson");
+  try {
+    await navigator.clipboard.writeText(ta.value);
+    showBanner("Copied to clipboard.", "warning", 2500);
+  } catch (e) {
+    ta.select(); document.execCommand("copy");
+    showBanner("Copied to clipboard.", "warning", 2500);
+  }
+});
+
+/* =====================================================================
+   15. BOOT
+   ===================================================================== */
+async function boot() {
+  installGuards();
+
+  if (location.protocol === "file:") {
+    showError("This page must be served over HTTP/HTTPS. Upload it to GitHub Pages, or run a local server such as `npx serve`.");
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const examId = params.get("exam");
+
+  if (!examId) { await showPicker(); return; }
+
+  let examData;
+  try {
+    const res = await fetch("exams/" + encodeURIComponent(examId) + ".json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Exam file not found: exams/" + examId + ".json (HTTP " + res.status + ")");
+    examData = await res.json();
+  } catch (err) {
+    showError(err.message);
+    return;
+  }
+
+  if (!examData.examId || !Array.isArray(examData.sections)) {
+    showError("Invalid exam file: missing examId or sections.");
+    return;
+  }
+
+  state.exam = examData;
+  initLSKeys(examData.examId);
+  setupStartScreen();
+
+  let finalRecord = null, active = null;
+  try { finalRecord = JSON.parse(localStorage.getItem(LS.final) || "null"); } catch (e) {}
+  try { active = JSON.parse(localStorage.getItem(LS.active) || "null"); } catch (e) {}
+
+  if (finalRecord) {
+    state.name = finalRecord.candidate || "";
+    showReceipt(finalRecord, finalRecord.autoSubmitted, finalRecord.reason);
+    return;
+  }
+
+  if (active && active.deadlineTs > Date.now()) {
+    showResume(active);
+    return;
+  }
+
+  if (active) {
+    // Session expired while page was closed — restore and submit what was saved.
+    state.name = active.name;
+    state.startedAt = active.startedAt;
+    state.deadlineTs = active.deadlineTs;
+    state.violations = active.violations || [];
+    document.getElementById("bodyTitle").textContent = state.exam.title;
+    document.getElementById("bodySub").textContent = state.exam.subtitle || "";
+    renderSections();
+    restoreAnswers();
+    finalizeExam({ auto: true, reason: "Session time expired while the exam was closed." });
+    return;
+  }
+
+  hideAll();
+  document.getElementById("startScreen").hidden = false;
+}
+
+boot();
+</script>
+</body>
+</html>

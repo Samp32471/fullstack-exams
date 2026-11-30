@@ -1,0 +1,54 @@
+{
+  "examId": "db-cat2",
+  "title": "DB CAT 2 — PostgreSQL Advanced",
+  "subtitle": "Indexes, isolation, JOINs, EXPLAIN · 40 minutes · 40 marks",
+  "durationMinutes": 40,
+  "totalMarks": 40,
+  "instructions": [
+    "Answer all questions. When writing SQL, be precise about JOIN types and clauses."
+  ],
+  "sections": [
+    {
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "10 marks · 2 marks each",
+      "questions": [
+        { "id": "a1", "question": "Which index type is the default in PostgreSQL?", "options": ["Hash", "B-tree", "GIN", "GiST"] },
+        { "id": "a2", "question": "Which command ends a transaction and permanently saves the changes?", "options": ["SAVEPOINT", "COMMIT", "ROLLBACK", "BEGIN"] },
+        { "id": "a3", "question": "Which SQL keyword filters groups after aggregation (e.g., COUNT(...) > 5)?", "options": ["WHERE", "HAVING", "GROUP BY", "LIMIT"] },
+        { "id": "a4", "question": "What does a LEFT JOIN return?", "options": ["Only rows matching in both tables.", "All rows from the left table, plus matches from the right (NULLs where none).", "All rows from the right table only.", "The Cartesian product."] },
+        { "id": "a5", "question": "Which window function assigns a rank without gaps to ordered rows?", "options": ["ROW_NUMBER()", "RANK()", "DENSE_RANK()", "NTILE(1)"] }
+      ]
+    },
+    {
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "10 marks · 5 marks each",
+      "questions": [
+        { "id": "b1", "question": "Explain what an index is in PostgreSQL. When should you create one, and what are the trade-offs?", "rows": 5, "marks": 5 },
+        { "id": "b2", "question": "Explain isolation levels in PostgreSQL (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). Which is the default, and why does it matter for concurrent transactions?", "rows": 6, "marks": 5 }
+      ]
+    },
+    {
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application",
+      "marksLine": "10 marks",
+      "scenario": "Given:\n\n  users(id SERIAL PRIMARY KEY, name TEXT);\n  posts(id SERIAL PRIMARY KEY, user_id INT REFERENCES users(id), title TEXT, views INT, created_at TIMESTAMP);\n\nWrite one SQL query that returns users who have authored more than 3 posts and whose posts have total views above 1000. Return name, post_count, and total_views, ordered by total_views descending. Use a JOIN with HAVING (or an equivalent subquery).",
+      "parts": [
+        { "id": "c1", "label": "SQL query", "rows": 10, "marks": 10 }
+      ]
+    },
+    {
+      "id": "D",
+      "type": "essay",
+      "title": "Section D — Long Answer",
+      "marksLine": "10 marks",
+      "prompts": [
+        { "id": "d1", "prompt": "A team reports that a dashboard query on the posts table has become very slow as the table grew past 1 million rows. The query is:  SELECT * FROM posts WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20;\n\nExplain: (1) how you would diagnose the issue using EXPLAIN ANALYZE; (2) which index(es) would help and why (e.g. (user_id), (user_id, created_at)); (3) the trade-offs of adding indexes and how you would verify the fix.", "rows": 18, "marks": 10 }
+      ]
+    }
+  ]
+}
