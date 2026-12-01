@@ -1,0 +1,200 @@
+{
+  "examId": "js-functions-dom",
+  "title": "JavaScript Functions & DOM",
+  "subtitle": "Functions, closures, event handling, DOM manipulation · 2 hours · 70 marks",
+  "durationMinutes": 120,
+  "totalMarks": 70,
+  "instructions": [
+    "This is a 2-hour exam. Manage your time — Section D is the longest single question.",
+    "Where code is requested, write working JavaScript. Comments are encouraged.",
+    "You may reference the browser DOM API from memory — no external resources."
+  ],
+  "sections": [
+    {
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
+      "instructions": "Select the single best answer for each question.",
+      "questions": [
+        {
+          "id": "a1",
+          "question": "Which of these creates a function that can be called before its definition due to hoisting?",
+          "options": [
+            "const add = function(a, b) { return a + b; }",
+            "function add(a, b) { return a + b; }",
+            "const add = (a, b) => a + b;",
+            "const add = new Function('a', 'b', 'return a + b;')"
+          ]
+        },
+        {
+          "id": "a2",
+          "question": "Inside an arrow function, what does the this keyword refer to?",
+          "options": [
+            "The global object (window)",
+            "The function itself",
+            "The this value of the enclosing lexical scope",
+            "undefined, always"
+          ]
+        },
+        {
+          "id": "a3",
+          "question": "Which method selects the first DOM element that matches a CSS selector?",
+          "options": [
+            "getElementById",
+            "getElementsByClassName",
+            "querySelector",
+            "querySelectorAll"
+          ]
+        },
+        {
+          "id": "a4",
+          "question": "What is event delegation?",
+          "options": [
+            "Attaching a listener to a parent element and using event bubbling to handle child events",
+            "Attaching a listener to every child element individually",
+            "Using addEventListener with capture set to true",
+            "Calling event.stopPropagation() inside a handler"
+          ]
+        },
+        {
+          "id": "a5",
+          "question": "What is the key difference between element.textContent and element.innerHTML?",
+          "options": [
+            "textContent is faster; innerHTML is slower",
+            "textContent treats the string as literal text; innerHTML parses it as HTML",
+            "textContent only works on p elements; innerHTML works on all elements",
+            "They are identical"
+          ]
+        },
+        {
+          "id": "a6",
+          "question": "Which method stops the default action of an event, such as a form submitting on Enter?",
+          "options": [
+            "stopPropagation()",
+            "preventDefault()",
+            "return false (only in some cases)",
+            "cancelBubble = true"
+          ]
+        },
+        {
+          "id": "a7",
+          "question": "What does element.classList.toggle('active') do?",
+          "options": [
+            "Adds the class 'active' only",
+            "Removes the class 'active' only",
+            "Adds the class if absent; removes it if present",
+            "Replaces all classes with 'active'"
+          ]
+        },
+        {
+          "id": "a8",
+          "question": "What is a closure?",
+          "options": [
+            "A way to close a browser window with JavaScript",
+            "A function that retains access to its lexical scope even after the outer function has returned",
+            "A method for closing a database connection",
+            "Another name for an IIFE"
+          ]
+        },
+        {
+          "id": "a9",
+          "question": "Which of these is NOT a valid way to create a function in JavaScript?",
+          "options": [
+            "function foo() {}",
+            "const foo = function () {};",
+            "const foo = () => {};",
+            "function foo[] {}"
+          ]
+        },
+        {
+          "id": "a10",
+          "question": "Given const obj = { name: 'X', greet() { return this.name; } }; what does obj.greet() return?",
+          "options": [
+            "undefined",
+            "'X'",
+            "the obj itself",
+            "'greet'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
+      "instructions": "Answer each question in 3–5 sentences. Code snippets are encouraged.",
+      "questions": [
+        {
+          "id": "b1",
+          "question": "Explain the difference between a function declaration and a function expression. Give one example of each and explain how hoisting affects them.",
+          "rows": 6,
+          "marks": 5
+        },
+        {
+          "id": "b2",
+          "question": "What is event bubbling? How does it differ from event capturing? Give a practical scenario where event delegation is useful.",
+          "rows": 6,
+          "marks": 5
+        },
+        {
+          "id": "b3",
+          "question": "Explain the difference between let, const, and var in the context of scope and hoisting. Give one example where using var instead of let would cause a bug.",
+          "rows": 6,
+          "marks": 5
+        },
+        {
+          "id": "b4",
+          "question": "Explain what a closure is. Write a short code example (e.g. a counter function) and describe what the function 'closes over'.",
+          "rows": 8,
+          "marks": 5
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application",
+      "marksLine": "20 marks · 10 marks each",
+      "instructions": "Answer both scenarios. Write clean, working code.",
+      "parts": [
+        {
+          "id": "c1",
+          "label": "Scenario 1 — Interactive To-Do List",
+          "prompt": "Build a simple to-do list. Requirements: an input field and an 'Add' button; when Add is clicked the item is appended as a new <li> inside <ul id=\"list\"> with a delete button; clicking a delete button removes that <li>; use event delegation for the delete buttons; clicking on the item text toggles a 'completed' class (define it yourself). Show the HTML and the JavaScript.",
+          "rows": 18,
+          "marks": 10
+        },
+        {
+          "id": "c2",
+          "label": "Scenario 2 — Form Validation",
+          "prompt": "Build a signup form with email and password inputs. On submit: prevent the default form submission; validate the email contains both '@' and '.'; validate the password is at least 8 characters; display an error message next to each invalid field; on valid submission, display a success message and clear the form. Show the HTML and the JavaScript.",
+          "rows": 18,
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "type": "choice-essay",
+      "title": "Section D — Long Answer (choose one)",
+      "marksLine": "10 marks",
+      "instructions": "Select one option and write a detailed response. Use code examples where relevant.",
+      "options": [
+        {
+          "id": "option1",
+          "title": "Option 1 — Scope, Closures, and Hoisting",
+          "text": "Explain variable scope in JavaScript (global, function, block). Describe how closures work with a concrete example — e.g. a counter function. Explain how var, let, and const differ in scope and hoisting, and why this matters in practice.",
+          "marks": 10
+        },
+        {
+          "id": "option2",
+          "title": "Option 2 — Event Handling in the DOM",
+          "text": "Describe how events work in the browser: the event object, bubbling, capturing, and event delegation. Explain when you would use preventDefault() vs stopPropagation(). Give a realistic scenario (e.g. a modal with a click-outside-to-close behaviour) where these concepts matter together.",
+          "marks": 10
+        }
+      ]
+    }
+  ]
+}
