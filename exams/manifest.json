@@ -1,9 +1,15 @@
 [
-  { "id": "cat1",              "title": "CAT 1 — Frontend Fundamentals",        "subtitle": "HTML, CSS, JavaScript · 40 min · 40 marks" },
-  { "id": "cat2",              "title": "CAT 2 — Node.js Backend Fundamentals", "subtitle": "Node.js, Express, Git · 40 min · 40 marks" },
-  { "id": "cat3",              "title": "CAT 3 — Full-Stack Integration",       "subtitle": "APIs, HTTP, CORS, Git collaboration · 40 min · 40 marks" },
-  { "id": "db-cat1",           "title": "DB CAT 1 — PostgreSQL Fundamentals",   "subtitle": "SQL, keys, normalization, ACID · 40 min · 40 marks" },
-  { "id": "db-cat2",           "title": "DB CAT 2 — PostgreSQL Advanced",       "subtitle": "Indexes, isolation, JOINs, EXPLAIN · 40 min · 40 marks" },
-  { "id": "js-functions-dom",  "title": "JavaScript Functions & DOM",           "subtitle": "Functions, closures, events, DOM manipulation · 2 hr · 70 marks" },
-  { "id": "final",             "title": "FINAL — Comprehensive",                "subtitle": "HTML, CSS, JS, Node.js, PostgreSQL, Git · 3 hr 30 min · 100 marks" }
+  { "id": "cat1",                   "title": "CAT 1 — Frontend Fundamentals",        "subtitle": "HTML, CSS, JavaScript · 40 min · 40 marks" },
+  { "id": "cat2",                   "title": "CAT 2 — Node.js Backend Fundamentals", "subtitle": "Node.js, Express, Git · 40 min · 40 marks" },
+  { "id": "cat3",                   "title": "CAT 3 — Full-Stack Integration",       "subtitle": "APIs, HTTP, CORS, Git · 40 min · 40 marks" },
+  { "id": "db-cat1",                "title": "DB CAT 1 — PostgreSQL Fundamentals",   "subtitle": "SQL, keys, normalization, ACID · 40 min · 40 marks" },
+  { "id": "db-cat2",                "title": "DB CAT 2 — PostgreSQL Advanced",       "subtitle": "Indexes, isolation, EXPLAIN · 40 min · 40 marks" },
+  { "id": "js-functions-dom",       "title": "JavaScript Functions & DOM",           "subtitle": "Closures, events, DOM, 8 practicals · 2 hr 30 min · 100 marks" },
+  { "id": "js-functions-dom-short", "title": "JavaScript — ES6+ Revision",           "subtitle": "Arrays, async, errors · 2 hr · 70 marks" },
+  { "id": "html-exam",              "title": "HTML — Mastery Exam",                  "subtitle": "Semantics, forms, media · 3 hr · 100 marks", "accessCode": "*" },
+  { "id": "css-exam",               "title": "CSS — Mastery Exam",                   "subtitle": "Layout, responsive, animations · 1 hr · 100 marks", "accessCode": "*" },
+  { "id": "js-exam",                "title": "JavaScript — Mastery Exam",            "subtitle": "Closures, async, DOM, fetch · 2 hr · 100 marks", "accessCode": "*" },
+  { "id": "frontend-final",         "title": "FRONTEND FINAL (Comprehensive)",       "subtitle": "All three, 8 practicals · 2 hr 30 min · 100 marks" },
+  { "id": "frontend-final-alt",     "title": "Frontend Final — Scenario Focus",      "subtitle": "3 scenarios + 2 practicals · 2 hr 30 min · 100 marks" },
+  { "id": "final",                  "title": "FINAL — Comprehensive",                "subtitle": "HTML, CSS, JS, Node.js, PostgreSQL, Git · 3 hr 30 min · 100 marks" }
 ]

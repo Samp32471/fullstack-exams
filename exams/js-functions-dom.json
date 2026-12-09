@@ -1,199 +1,55 @@
 {
-  "examId": "js-functions-dom",
-  "title": "JavaScript Functions & DOM",
-  "subtitle": "Functions, closures, event handling, DOM manipulation · 2 hours · 70 marks",
+  "examId": "js-functions-dom-short",
+  "title": "JavaScript — ES6+ Revision",
+  "subtitle": "Arrays, async, error handling, modern JavaScript · 2 hours · 70 marks",
   "durationMinutes": 120,
   "totalMarks": 70,
   "instructions": [
-    "This is a 2-hour exam. Manage your time — Section D is the longest single question.",
-    "Where code is requested, write working JavaScript. Comments are encouraged.",
-    "You may reference the browser DOM API from memory — no external resources."
+    "This is the ES6+ revision exam. It focuses on arrays, modern syntax, and error handling rather than the DOM-heavy comprehensive version.",
+    "Answer all questions. Code snippets are encouraged.",
+    "You may reference the ES6+ spec and browser APIs from memory — no external resources."
   ],
   "sections": [
     {
-      "id": "A",
-      "type": "mcq",
-      "title": "Section A — Multiple Choice",
-      "marksLine": "20 marks · 2 marks each",
+      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
       "instructions": "Select the single best answer for each question.",
       "questions": [
-        {
-          "id": "a1",
-          "question": "Which of these creates a function that can be called before its definition due to hoisting?",
-          "options": [
-            "const add = function(a, b) { return a + b; }",
-            "function add(a, b) { return a + b; }",
-            "const add = (a, b) => a + b;",
-            "const add = new Function('a', 'b', 'return a + b;')"
-          ]
-        },
-        {
-          "id": "a2",
-          "question": "Inside an arrow function, what does the this keyword refer to?",
-          "options": [
-            "The global object (window)",
-            "The function itself",
-            "The this value of the enclosing lexical scope",
-            "undefined, always"
-          ]
-        },
-        {
-          "id": "a3",
-          "question": "Which method selects the first DOM element that matches a CSS selector?",
-          "options": [
-            "getElementById",
-            "getElementsByClassName",
-            "querySelector",
-            "querySelectorAll"
-          ]
-        },
-        {
-          "id": "a4",
-          "question": "What is event delegation?",
-          "options": [
-            "Attaching a listener to a parent element and using event bubbling to handle child events",
-            "Attaching a listener to every child element individually",
-            "Using addEventListener with capture set to true",
-            "Calling event.stopPropagation() inside a handler"
-          ]
-        },
-        {
-          "id": "a5",
-          "question": "What is the key difference between element.textContent and element.innerHTML?",
-          "options": [
-            "textContent is faster; innerHTML is slower",
-            "textContent treats the string as literal text; innerHTML parses it as HTML",
-            "textContent only works on p elements; innerHTML works on all elements",
-            "They are identical"
-          ]
-        },
-        {
-          "id": "a6",
-          "question": "Which method stops the default action of an event, such as a form submitting on Enter?",
-          "options": [
-            "stopPropagation()",
-            "preventDefault()",
-            "return false (only in some cases)",
-            "cancelBubble = true"
-          ]
-        },
-        {
-          "id": "a7",
-          "question": "What does element.classList.toggle('active') do?",
-          "options": [
-            "Adds the class 'active' only",
-            "Removes the class 'active' only",
-            "Adds the class if absent; removes it if present",
-            "Replaces all classes with 'active'"
-          ]
-        },
-        {
-          "id": "a8",
-          "question": "What is a closure?",
-          "options": [
-            "A way to close a browser window with JavaScript",
-            "A function that retains access to its lexical scope even after the outer function has returned",
-            "A method for closing a database connection",
-            "Another name for an IIFE"
-          ]
-        },
-        {
-          "id": "a9",
-          "question": "Which of these is NOT a valid way to create a function in JavaScript?",
-          "options": [
-            "function foo() {}",
-            "const foo = function () {};",
-            "const foo = () => {};",
-            "function foo[] {}"
-          ]
-        },
-        {
-          "id": "a10",
-          "question": "Given const obj = { name: 'X', greet() { return this.name; } }; what does obj.greet() return?",
-          "options": [
-            "undefined",
-            "'X'",
-            "the obj itself",
-            "'greet'"
-          ]
-        }
+        { "id": "s1", "question": "What is Array.prototype.reduce primarily used for?", "options": ["Removing elements from an array", "Boiling an array down to a single value by applying a reducer function", "Sorting an array in place", "Finding the first matching element"], "answer": "B", "marks": 2 },
+        { "id": "s2", "question": "What does the spread operator do in const copy = [...arr]?", "options": ["Sorts the array", "Creates a shallow copy of the array's elements", "Deep clones the array", "Reverses the array"], "answer": "B", "marks": 2 },
+        { "id": "s3", "question": "What does optional chaining ?. protect against?", "options": ["Syntax errors", "TypeErrors when accessing a property on null or undefined", "Async errors in promises", "Circular references"], "answer": "B", "marks": 2 },
+        { "id": "s4", "question": "What does Object.freeze(obj) do?", "options": ["Deletes all properties of obj", "Makes obj non-extensible and its properties non-writable / non-configurable", "Serializes obj to JSON", "Creates a shallow copy of obj"], "answer": "B", "marks": 2 },
+        { "id": "s5", "question": "Which correctly detects whether a value is an array?", "options": ["typeof value === 'array'", "value instanceof Object", "Array.isArray(value)", "value.constructor === 'Array'"], "answer": "C", "marks": 2 },
+        { "id": "s6", "question": "What does Promise.reject('error') do?", "options": ["Throws a synchronous error", "Returns a Promise that is already rejected with 'error'", "Waits for the next tick and then rejects", "Silently ignores the error"], "answer": "B", "marks": 2 },
+        { "id": "s7", "question": "In this code:  console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D');  — in what order do the logs appear?", "options": ["A B C D", "A D C B", "A D B C", "D A B C"], "answer": "B", "marks": 2 },
+        { "id": "s8", "question": "What is a key difference between a Map and a plain object?", "options": ["A Map can use any value as a key, including objects; a plain object's keys are strings or symbols", "A Map cannot be iterated", "A plain object has a .size property", "A Map has no methods"], "answer": "A", "marks": 2 },
+        { "id": "s9", "question": "When does the finally block in try/catch/finally run?", "options": ["Only when no error is thrown", "Only when an error is thrown", "Always, regardless of whether an error was thrown", "Only if explicitly called"], "answer": "C", "marks": 2 },
+        { "id": "s10", "question": "Which equality operator should be preferred in modern JavaScript, and why?", "options": ["== because it coerces types, which is convenient", "=== because it avoids implicit type coercion bugs", "Either — they are interchangeable", "!= because it is faster"], "answer": "B", "marks": 2 }
       ]
     },
     {
-      "id": "B",
-      "type": "short",
-      "title": "Section B — Short Answer",
-      "marksLine": "20 marks · 5 marks each",
+      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
       "instructions": "Answer each question in 3–5 sentences. Code snippets are encouraged.",
       "questions": [
-        {
-          "id": "b1",
-          "question": "Explain the difference between a function declaration and a function expression. Give one example of each and explain how hoisting affects them.",
-          "rows": 6,
-          "marks": 5
-        },
-        {
-          "id": "b2",
-          "question": "What is event bubbling? How does it differ from event capturing? Give a practical scenario where event delegation is useful.",
-          "rows": 6,
-          "marks": 5
-        },
-        {
-          "id": "b3",
-          "question": "Explain the difference between let, const, and var in the context of scope and hoisting. Give one example where using var instead of let would cause a bug.",
-          "rows": 6,
-          "marks": 5
-        },
-        {
-          "id": "b4",
-          "question": "Explain what a closure is. Write a short code example (e.g. a counter function) and describe what the function 'closes over'.",
-          "rows": 8,
-          "marks": 5
-        }
+        { "id": "sb1", "question": "Explain Array.prototype.reduce. Write a short example that sums an array of numbers, and describe what each of its arguments does.", "rows": 8, "marks": 5, "keywords": ["reduce", "accumulator", "initial", "sum", "array"], "minKeywords": 2 },
+        { "id": "sb2", "question": "Compare .forEach(), .map(), and .filter(). For each, state what it returns and give one scenario where it is the correct choice.", "rows": 8, "marks": 5, "keywords": ["foreach", "map", "filter", "return"], "minKeywords": 2 },
+        { "id": "sb3", "question": "Explain optional chaining (?.) and nullish coalescing (??). Give a short example where each prevents a common bug.", "rows": 6, "marks": 5, "keywords": ["optional chaining", "nullish", "null", "undefined"], "minKeywords": 2 },
+        { "id": "sb4", "question": "Compare setTimeout and setInterval. Give one realistic use case for each, and explain how to cancel them.", "rows": 6, "marks": 5, "keywords": ["settimeout", "setinterval", "delay", "clear"], "minKeywords": 2 }
       ]
     },
     {
-      "id": "C",
-      "type": "scenario",
-      "title": "Section C — Application",
-      "marksLine": "20 marks · 10 marks each",
+      "id": "C", "type": "scenario", "title": "Section C — Application", "marksLine": "20 marks · 10 marks each",
       "instructions": "Answer both scenarios. Write clean, working code.",
       "parts": [
-        {
-          "id": "c1",
-          "label": "Scenario 1 — Interactive To-Do List",
-          "prompt": "Build a simple to-do list. Requirements: an input field and an 'Add' button; when Add is clicked the item is appended as a new <li> inside <ul id=\"list\"> with a delete button; clicking a delete button removes that <li>; use event delegation for the delete buttons; clicking on the item text toggles a 'completed' class (define it yourself). Show the HTML and the JavaScript.",
-          "rows": 18,
-          "marks": 10
-        },
-        {
-          "id": "c2",
-          "label": "Scenario 2 — Form Validation",
-          "prompt": "Build a signup form with email and password inputs. On submit: prevent the default form submission; validate the email contains both '@' and '.'; validate the password is at least 8 characters; display an error message next to each invalid field; on valid submission, display a success message and clear the form. Show the HTML and the JavaScript.",
-          "rows": 18,
-          "marks": 10
-        }
+        { "id": "sc1", "label": "Scenario 1 — Shopping cart summary with reduce", "prompt": "Given an array cart = [{ name: 'Apple', price: 0.5, qty: 4, inStock: true }, { name: 'Bread', price: 2.5, qty: 1, inStock: true }, { name: 'Milk', price: 3.0, qty: 2, inStock: false }], write a function cartSummary(cart) that returns an object { subtotal, itemCount } where subtotal sums price*qty for in-stock items only, and itemCount counts in-stock items. Use .filter and .reduce — do not mutate the input.", "rows": 14, "marks": 10, "patterns": [["/filter/i", 2], ["/reduce/i", 2], ["/inStock/i", 1], ["/price\\s*\\*\\s*qty|qty\\s*\\*\\s*price/i", 1], ["/subtotal/i", 2], ["/itemCount/i", 2]] },
+        { "id": "sc2", "label": "Scenario 2 — Debounced search with async fetch", "prompt": "Build a search box (input id=\"q\") that calls an async function searchApi(term) — assumed to exist and return a Promise of an array of strings — 300ms after the user stops typing. Show results in <ul id=\"results\">, one <li> per result. If the user types again before the previous response arrives, ignore the stale response (a simple 'latest call wins' pattern is enough; no need for AbortController). Show the HTML and the JavaScript.", "rows": 18, "marks": 10, "patterns": [["/addEventListener\\s*\\(\\s*[\"']input/i", 1], ["/setTimeout/i", 1], ["/clearTimeout/i", 2], ["/300/i", 1], ["/searchApi/i", 1], ["/results/i", 1], ["/<li/i", 1], ["/await/i", 1]] }
       ]
     },
     {
-      "id": "D",
-      "type": "choice-essay",
-      "title": "Section D — Long Answer (choose one)",
-      "marksLine": "10 marks",
+      "id": "D", "type": "choice-essay", "title": "Section D — Long Answer (choose one)", "marksLine": "10 marks",
       "instructions": "Select one option and write a detailed response. Use code examples where relevant.",
       "options": [
-        {
-          "id": "option1",
-          "title": "Option 1 — Scope, Closures, and Hoisting",
-          "text": "Explain variable scope in JavaScript (global, function, block). Describe how closures work with a concrete example — e.g. a counter function. Explain how var, let, and const differ in scope and hoisting, and why this matters in practice.",
-          "marks": 10
-        },
-        {
-          "id": "option2",
-          "title": "Option 2 — Event Handling in the DOM",
-          "text": "Describe how events work in the browser: the event object, bubbling, capturing, and event delegation. Explain when you would use preventDefault() vs stopPropagation(). Give a realistic scenario (e.g. a modal with a click-outside-to-close behaviour) where these concepts matter together.",
-          "marks": 10
-        }
+        { "id": "option1", "title": "Option 1 — Modern ES6+ Features", "text": "Discuss four ES6+ features that meaningfully improve JavaScript code: const/let, arrow functions, template literals, destructuring, spread/rest, and/or async/await. For each feature, explain what it improves over the older syntax and give a short before/after example.", "marks": 10 },
+        { "id": "option2", "title": "Option 2 — Error Handling Strategies", "text": "Compare error handling approaches in JavaScript: try/catch/finally, Promise .catch(), and global handlers (window.onerror / unhandledrejection). Explain when you would use each and give one realistic scenario where a mixed strategy (e.g. try/catch inside a global unhandledrejection handler) prevents a bug from reaching the user.", "marks": 10 }
       ]
     }
   ]
