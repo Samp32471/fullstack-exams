@@ -12,46 +12,510 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "a1", "question": "Which element is the correct semantic choice for the site's primary navigation?", "options": ["<div class=\"nav\">", "<nav>", "<menu>", "<navigation>"], "answer": "B", "marks": 2 },
-        { "id": "a2", "question": "Which attribute provides a text alternative that screen readers use when an image is decorative and should be skipped?", "options": ["alt=\"\"", "alt=\"image\"", "aria-hidden", "title"], "answer": "A", "marks": 2 },
-        { "id": "a3", "question": "Which input type tells mobile browsers to show a numeric keyboard?", "options": ["type=\"number\"", "type=\"tel\"", "type=\"numeric\"", "type=\"digits\""], "answer": "B", "marks": 2 },
-        { "id": "a4", "question": "What does the required attribute on an <input> do?", "options": ["Marks the field visually", "Prevents form submission until the field has a value", "Validates the value with a regex", "Makes the field read-only"], "answer": "B", "marks": 2 },
-        { "id": "a5", "question": "Which element wraps an image and its caption semantically?", "options": ["<img-caption>", "<figure> with <figcaption>", "<caption>", "<pic>"], "answer": "B", "marks": 2 },
-        { "id": "a6", "question": "Which of the following is a valid void (self-closing) element in HTML5?", "options": ["<p>", "<div>", "<img>", "<section>"], "answer": "C", "marks": 2 },
-        { "id": "a7", "question": "What is the purpose of the lang attribute on <html>?", "options": ["Sets the page's default language for assistive tech, spellcheck and translation", "Forces the browser to load a dictionary", "Defines the character encoding", "Sets the page direction"], "answer": "A", "marks": 2 },
-        { "id": "a8", "question": "Which element should wrap a self-contained blog post with its own heading?", "options": ["<section>", "<article>", "<aside>", "<div>"], "answer": "B", "marks": 2 },
-        { "id": "a9", "question": "Which is the correct way to associate a <label> with an <input id=\"email\">?", "options": ["<label name=\"email\">", "<label for=\"email\">", "<label bind=\"email\">", "<label htmlFor=\"email\">"], "answer": "B", "marks": 2 },
-        { "id": "a10", "question": "What does the <picture> element enable that <img srcset> alone cannot?", "options": ["Faster image loading", "Serving different image formats (e.g. AVIF → WebP → JPEG) via <source>", "Skipping the alt attribute", "Embedding video"], "answer": "B", "marks": 2 }
+        {
+          "id": "a1",
+          "question": "Which element is the correct semantic choice for the site's primary navigation?",
+          "options": [
+            "<div class=\"nav\">",
+            "<nav>",
+            "<menu>",
+            "<navigation>"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a2",
+          "question": "Which attribute provides a text alternative that screen readers use when an image is decorative and should be skipped?",
+          "options": [
+            "alt=\"\"",
+            "alt=\"image\"",
+            "aria-hidden",
+            "title"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "a3",
+          "question": "Which input type tells mobile browsers to show a numeric keyboard?",
+          "options": [
+            "type=\"number\"",
+            "type=\"tel\"",
+            "type=\"numeric\"",
+            "type=\"digits\""
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a4",
+          "question": "What does the required attribute on an <input> do?",
+          "options": [
+            "Marks the field visually",
+            "Prevents form submission until the field has a value",
+            "Validates the value with a regex",
+            "Makes the field read-only"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a5",
+          "question": "Which element wraps an image and its caption semantically?",
+          "options": [
+            "<img-caption>",
+            "<figure> with <figcaption>",
+            "<caption>",
+            "<pic>"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a6",
+          "question": "Which of the following is a valid void (self-closing) element in HTML5?",
+          "options": [
+            "<p>",
+            "<div>",
+            "<img>",
+            "<section>"
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "a7",
+          "question": "What is the purpose of the lang attribute on <html>?",
+          "options": [
+            "Sets the page's default language for assistive tech, spellcheck and translation",
+            "Forces the browser to load a dictionary",
+            "Defines the character encoding",
+            "Sets the page direction"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "a8",
+          "question": "Which element should wrap a self-contained blog post with its own heading?",
+          "options": [
+            "<section>",
+            "<article>",
+            "<aside>",
+            "<div>"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a9",
+          "question": "Which is the correct way to associate a <label> with an <input id=\"email\">?",
+          "options": [
+            "<label name=\"email\">",
+            "<label for=\"email\">",
+            "<label bind=\"email\">",
+            "<label htmlFor=\"email\">"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a10",
+          "question": "What does the <picture> element enable that <img srcset> alone cannot?",
+          "options": [
+            "Faster image loading",
+            "Serving different image formats (e.g. AVIF → WebP → JPEG) via <source>",
+            "Skipping the alt attribute",
+            "Embedding video"
+          ],
+          "answer": "B",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "questions": [
-        { "id": "b1", "question": "Explain the difference between <section> and <article>. Give one use case for each where the other would be wrong.", "rows": 5, "marks": 5, "keywords": ["section", "article", "self-contained", "thematic", "heading"], "minKeywords": 3 },
-        { "id": "b2", "question": "Describe three accessibility benefits of semantic HTML (elements like <nav>, <main>, <button> vs <div>).", "rows": 5, "marks": 5, "keywords": ["screen reader", "landmark", "keyboard", "focus", "role"], "minKeywords": 2 },
-        { "id": "b3", "question": "What is the difference between the alt attribute and aria-label? When would you use each?", "rows": 5, "marks": 5, "keywords": ["alt", "aria-label", "img", "screen reader", "visible"], "minKeywords": 2 },
-        { "id": "b4", "question": "Explain the purpose of <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">. What happens on mobile without it?", "rows": 5, "marks": 5, "keywords": ["viewport", "width", "device", "initial-scale", "zoom"], "minKeywords": 3 }
+        {
+          "id": "b1",
+          "question": "Explain the difference between <section> and <article>. Give one use case for each where the other would be wrong.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "section",
+            "article",
+            "self-contained",
+            "thematic",
+            "heading"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "b2",
+          "question": "Describe three accessibility benefits of semantic HTML (elements like <nav>, <main>, <button> vs <div>).",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "screen reader",
+            "landmark",
+            "keyboard",
+            "focus",
+            "role"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b3",
+          "question": "What is the difference between the alt attribute and aria-label? When would you use each?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "alt",
+            "aria-label",
+            "img",
+            "screen reader",
+            "visible"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b4",
+          "question": "Explain the purpose of <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">. What happens on mobile without it?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "viewport",
+            "width",
+            "device",
+            "initial-scale",
+            "zoom"
+          ],
+          "minKeywords": 3
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Practical Coding (12 tasks)", "marksLine": "60 marks · 5 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Practical Coding (12 tasks)",
+      "marksLine": "60 marks · 5 marks each",
       "instructions": "Write real HTML for each task. Grading checks for the required elements and attributes.",
       "parts": [
-        { "id": "p1", "label": "Task 1 — Semantic article page", "prompt": "Write HTML for a blog post page using <header>, <nav>, <main>, <article>, <h1>, <h2>, <figure> with <img alt> and <figcaption>, a paragraph, an ordered list of steps, an <aside> bio, and a <footer>.", "rows": 18, "marks": 5, "patterns": [["/<header[\\s>]/i", 1], ["/<nav[\\s>]/i", 1], ["/<figure[\\s>]/i", 1], ["/alt=/i", 1], ["/<footer[\\s>]/i", 1]] },
-        { "id": "p2", "label": "Task 2 — Accessible signup form", "prompt": "Write HTML for a signup form: labeled email (type=email, required), password (type=password, minlength=8), confirm password, and a submit button. Every input must have an associated <label for>.", "rows": 14, "marks": 5, "patterns": [["/type=[\"']email[\"']/i", 1], ["/type=[\"']password[\"']/i", 1], ["/minlength\\s*=\\s*[\"']8[\"']/i", 1], ["/<label[^>]*for=/i", 1], ["/required/i", 1]] },
-        { "id": "p3", "label": "Task 3 — Accessible data table", "prompt": "Write a table with <caption>, <thead>, <tbody>, at least two columns using <th scope=\"col\">, and at least two data rows with <td>.", "rows": 14, "marks": 5, "patterns": [["/<caption[\\s>]/i", 1], ["/<thead[\\s>]/i", 1], ["/<tbody[\\s>]/i", 1], ["/scope=[\"']col[\"']/i", 1], ["/<td[\\s>]/i", 1]] },
-        { "id": "p4", "label": "Task 4 — Video with fallback", "prompt": "Write a <video> element with controls, a poster image, two <source> elements (mp4 and webm), and a paragraph fallback for unsupported browsers.", "rows": 10, "marks": 5, "patterns": [["/<video[^>]*controls/i", 1], ["/poster\\s*=/i", 1], ["/<source[\\s>]/i", 1], ["/type=[\"']video\\/mp4[\"']/i", 1], ["/<p[\\s>]/i", 1]] },
-        { "id": "p5", "label": "Task 5 — Native accordion with details/summary", "prompt": "Write a <details> element with a <summary> heading and a paragraph of content. Use no JavaScript.", "rows": 8, "marks": 5, "patterns": [["/<details[\\s>]/i", 2], ["/<summary[\\s>]/i", 2], ["/<p[\\s>]/i", 1]] },
-        { "id": "p6", "label": "Task 6 — Accessible dialog modal", "prompt": "Write a native <dialog> element containing a heading, a paragraph, and a close button. Give the dialog an id and add aria-labelledby referencing the heading.", "rows": 10, "marks": 5, "patterns": [["/<dialog[\\s>]/i", 2], ["/aria-labelledby\\s*=/i", 2], ["/<button[\\s>]/i", 1]] },
-        { "id": "p7", "label": "Task 7 — Progress and meter", "prompt": "Write one <progress> element with value and max attributes, and one <meter> element with value, min, max, and low attributes.", "rows": 8, "marks": 5, "patterns": [["/<progress[^>]*value/i", 2], ["/<meter[\\s>]/i", 2], ["/min\\s*=/i", 1]] },
-        { "id": "p8", "label": "Task 8 — Inline SVG icon", "prompt": "Write an inline <svg> with viewBox=\"0 0 24 24\", width and height attributes, a <title> element for accessibility, and a <path> inside.", "rows": 8, "marks": 5, "patterns": [["/<svg[\\s>]/i", 1], ["/viewBox\\s*=/i", 1], ["/<title[\\s>]/i", 2], ["/<path[\\s>]/i", 1]] },
-        { "id": "p9", "label": "Task 9 — Definition list", "prompt": "Write a <dl> containing at least two pairs of <dt> (term) and <dd> (description).", "rows": 8, "marks": 5, "patterns": [["/<dl[\\s>]/i", 2], ["/<dt[\\s>]/i", 1], ["/<dd[\\s>]/i", 2]] },
-        { "id": "p10", "label": "Task 10 — Navigation with aria-current", "prompt": "Write a <nav> containing three <a> links; mark the current page with aria-current=\"page\". Wrap the links in a <ul>/<li> list.", "rows": 10, "marks": 5, "patterns": [["/<nav[\\s>]/i", 1], ["/<ul[\\s>]/i", 1], ["/<li[\\s>]/i", 1], ["/aria-current=[\"']page[\"']/i", 2]] },
-        { "id": "p11", "label": "Task 11 — Skip link + landmarks", "prompt": "Write a page skeleton with a skip link (<a href=\"#main\">Skip to content</a>) as the first element inside <body>, then <header>, <main id=\"main\">, <footer>.", "rows": 12, "marks": 5, "patterns": [["/href=[\"']#main[\"']/i", 2], ["/<main[^>]*id=[\"']main[\"']/i", 1], ["/<header[\\s>]/i", 1], ["/<footer[\\s>]/i", 1]] },
-        { "id": "p12", "label": "Task 12 — Responsive image with picture", "prompt": "Write a <picture> with a WebP <source>, a JPEG <source>, and an <img> fallback. Give every image a descriptive alt attribute and the <img> explicit width and height attributes.", "rows": 12, "marks": 5, "patterns": [["/<picture[\\s>]/i", 1], ["/type=[\"']image\\/webp[\"']/i", 1], ["/type=[\"']image\\/jpeg[\"']/i", 1], ["/<img[^>]*alt=/i", 1], ["/<img[^>]*width[^>]*height/i", 1]] }
+        {
+          "id": "p1",
+          "label": "Task 1 — Semantic article page",
+          "prompt": "Write HTML for a blog post page using <header>, <nav>, <main>, <article>, <h1>, <h2>, <figure> with <img alt> and <figcaption>, a paragraph, an ordered list of steps, an <aside> bio, and a <footer>.",
+          "rows": 18,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<header[\\s>]/i",
+              1
+            ],
+            [
+              "/<nav[\\s>]/i",
+              1
+            ],
+            [
+              "/<figure[\\s>]/i",
+              1
+            ],
+            [
+              "/alt=/i",
+              1
+            ],
+            [
+              "/<footer[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Task 2 — Accessible signup form",
+          "prompt": "Write HTML for a signup form: labeled email (type=email, required), password (type=password, minlength=8), confirm password, and a submit button. Every input must have an associated <label for>.",
+          "rows": 14,
+          "marks": 5,
+          "patterns": [
+            [
+              "/type=[\"']email[\"']/i",
+              1
+            ],
+            [
+              "/type=[\"']password[\"']/i",
+              1
+            ],
+            [
+              "/minlength\\s*=\\s*[\"']8[\"']/i",
+              1
+            ],
+            [
+              "/<label[^>]*for=/i",
+              1
+            ],
+            [
+              "/required/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Task 3 — Accessible data table",
+          "prompt": "Write a table with <caption>, <thead>, <tbody>, at least two columns using <th scope=\"col\">, and at least two data rows with <td>.",
+          "rows": 14,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<caption[\\s>]/i",
+              1
+            ],
+            [
+              "/<thead[\\s>]/i",
+              1
+            ],
+            [
+              "/<tbody[\\s>]/i",
+              1
+            ],
+            [
+              "/scope=[\"']col[\"']/i",
+              1
+            ],
+            [
+              "/<td[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p4",
+          "label": "Task 4 — Video with fallback",
+          "prompt": "Write a <video> element with controls, a poster image, two <source> elements (mp4 and webm), and a paragraph fallback for unsupported browsers.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<video[^>]*controls/i",
+              1
+            ],
+            [
+              "/poster\\s*=/i",
+              1
+            ],
+            [
+              "/<source[\\s>]/i",
+              1
+            ],
+            [
+              "/type=[\"']video\\/mp4[\"']/i",
+              1
+            ],
+            [
+              "/<p[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p5",
+          "label": "Task 5 — Native accordion with details/summary",
+          "prompt": "Write a <details> element with a <summary> heading and a paragraph of content. Use no JavaScript.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<details[\\s>]/i",
+              2
+            ],
+            [
+              "/<summary[\\s>]/i",
+              2
+            ],
+            [
+              "/<p[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p6",
+          "label": "Task 6 — Accessible dialog modal",
+          "prompt": "Write a native <dialog> element containing a heading, a paragraph, and a close button. Give the dialog an id and add aria-labelledby referencing the heading.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<dialog[\\s>]/i",
+              2
+            ],
+            [
+              "/aria-labelledby\\s*=/i",
+              2
+            ],
+            [
+              "/<button[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p7",
+          "label": "Task 7 — Progress and meter",
+          "prompt": "Write one <progress> element with value and max attributes, and one <meter> element with value, min, max, and low attributes.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<progress[^>]*value/i",
+              2
+            ],
+            [
+              "/<meter[\\s>]/i",
+              2
+            ],
+            [
+              "/min\\s*=/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p8",
+          "label": "Task 8 — Inline SVG icon",
+          "prompt": "Write an inline <svg> with viewBox=\"0 0 24 24\", width and height attributes, a <title> element for accessibility, and a <path> inside.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<svg[\\s>]/i",
+              1
+            ],
+            [
+              "/viewBox\\s*=/i",
+              1
+            ],
+            [
+              "/<title[\\s>]/i",
+              2
+            ],
+            [
+              "/<path[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p9",
+          "label": "Task 9 — Definition list",
+          "prompt": "Write a <dl> containing at least two pairs of <dt> (term) and <dd> (description).",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<dl[\\s>]/i",
+              2
+            ],
+            [
+              "/<dt[\\s>]/i",
+              1
+            ],
+            [
+              "/<dd[\\s>]/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "p10",
+          "label": "Task 10 — Navigation with aria-current",
+          "prompt": "Write a <nav> containing three <a> links; mark the current page with aria-current=\"page\". Wrap the links in a <ul>/<li> list.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<nav[\\s>]/i",
+              1
+            ],
+            [
+              "/<ul[\\s>]/i",
+              1
+            ],
+            [
+              "/<li[\\s>]/i",
+              1
+            ],
+            [
+              "/aria-current=[\"']page[\"']/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "p11",
+          "label": "Task 11 — Skip link + landmarks",
+          "prompt": "Write a page skeleton with a skip link (<a href=\"#main\">Skip to content</a>) as the first element inside <body>, then <header>, <main id=\"main\">, <footer>.",
+          "rows": 12,
+          "marks": 5,
+          "patterns": [
+            [
+              "/href=[\"']#main[\"']/i",
+              2
+            ],
+            [
+              "/<main[^>]*id=[\"']main[\"']/i",
+              1
+            ],
+            [
+              "/<header[\\s>]/i",
+              1
+            ],
+            [
+              "/<footer[\\s>]/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "p12",
+          "label": "Task 12 — Responsive image with picture",
+          "prompt": "Write a <picture> with a WebP <source>, a JPEG <source>, and an <img> fallback. Give every image a descriptive alt attribute and the <img> explicit width and height attributes.",
+          "rows": 12,
+          "marks": 5,
+          "patterns": [
+            [
+              "/<picture[\\s>]/i",
+              1
+            ],
+            [
+              "/type=[\"']image\\/webp[\"']/i",
+              1
+            ],
+            [
+              "/type=[\"']image\\/jpeg[\"']/i",
+              1
+            ],
+            [
+              "/<img[^>]*alt=/i",
+              1
+            ],
+            [
+              "/<img[^>]*width[^>]*height/i",
+              1
+            ]
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

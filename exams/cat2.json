@@ -4,37 +4,168 @@
   "subtitle": "Node.js, Express, Git · 40 minutes · 40 marks",
   "durationMinutes": 40,
   "totalMarks": 40,
-  "instructions": ["Answer all questions. When writing code, use modern JavaScript (async/await where appropriate)."],
+  "instructions": [
+    "Answer all questions. When writing code, use modern JavaScript (async/await where appropriate)."
+  ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "10 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "10 marks · 2 marks each",
       "questions": [
-        { "id": "a1", "question": "Which best describes the Node.js event loop?", "options": ["It executes synchronous code only.", "It handles asynchronous callbacks without blocking the main thread.", "It creates a new thread for every request.", "It replaces the need for callbacks."], "answer": "B", "marks": 2 },
-        { "id": "a2", "question": "In modern Node.js, which is preferred for importing modules?", "options": ["require()", "import / export", "include()", "load()"], "answer": "B", "marks": 2 },
-        { "id": "a3", "question": "In Express, which method registers a GET route for /users?", "options": ["app.post('/users', ...)", "app.use('/users', ...)", "app.get('/users', ...)", "app.route('/users', ...)"], "answer": "C", "marks": 2 },
-        { "id": "a4", "question": "Which file declares a project's dependencies and scripts?", "options": [".npmrc", "package.json", "node_modules", "package-lock.json"], "answer": "B", "marks": 2 },
-        { "id": "a5", "question": "Which Git command uploads local commits to a remote repository?", "options": ["git commit", "git add", "git push", "git clone"], "answer": "C", "marks": 2 }
+        {
+          "id": "a1",
+          "question": "Which best describes the Node.js event loop?",
+          "options": [
+            "It executes synchronous code only.",
+            "It handles asynchronous callbacks without blocking the main thread.",
+            "It creates a new thread for every request.",
+            "It replaces the need for callbacks."
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a2",
+          "question": "In modern Node.js, which is preferred for importing modules?",
+          "options": [
+            "require()",
+            "import / export",
+            "include()",
+            "load()"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a3",
+          "question": "In Express, which method registers a GET route for /users?",
+          "options": [
+            "app.post('/users', ...)",
+            "app.use('/users', ...)",
+            "app.get('/users', ...)",
+            "app.route('/users', ...)"
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "a4",
+          "question": "Which file declares a project's dependencies and scripts?",
+          "options": [
+            ".npmrc",
+            "package.json",
+            "node_modules",
+            "package-lock.json"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a5",
+          "question": "Which Git command uploads local commits to a remote repository?",
+          "options": [
+            "git commit",
+            "git add",
+            "git push",
+            "git clone"
+          ],
+          "answer": "C",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "10 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "10 marks · 5 marks each",
       "questions": [
-        { "id": "b1", "question": "What is middleware in Express? Explain its role in the request–response cycle and give one example of built-in middleware.", "rows": 4, "marks": 5, "keywords": ["middleware", "request", "next", "json"], "minKeywords": 2 },
-        { "id": "b2", "question": "Describe the feature branch workflow in Git: create → commit → push → pull request → merge. Explain why teams prefer it over committing directly to main.", "rows": 5, "marks": 5, "keywords": ["branch", "commit", "push", "pull request", "merge"], "minKeywords": 2 }
+        {
+          "id": "b1",
+          "question": "What is middleware in Express? Explain its role in the request–response cycle and give one example of built-in middleware.",
+          "rows": 4,
+          "marks": 5,
+          "keywords": [
+            "middleware",
+            "request",
+            "next",
+            "json"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b2",
+          "question": "Describe the feature branch workflow in Git: create → commit → push → pull request → merge. Explain why teams prefer it over committing directly to main.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "branch",
+            "commit",
+            "push",
+            "pull request",
+            "merge"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Application", "marksLine": "10 marks",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application",
+      "marksLine": "10 marks",
       "scenario": "Write an Express route that accepts a POST to /api/users with a JSON body containing name and email. Reject with 400 if name or email is missing. Reject with 400 if email does not contain '@'. On success, respond with 201 and echo the created user with an id generated from Date.now(). Assume express is imported and app exists.",
       "parts": [
-        { "id": "c1", "label": "Express route handler", "rows": 14, "marks": 10, "patterns": [["/app\\.post/i", 2], ["/req\\.body/i", 2], ["/400/i", 2], ["/@/i", 1], ["/201/i", 2], ["/Date\\.now/i", 1]] }
+        {
+          "id": "c1",
+          "label": "Express route handler",
+          "rows": 14,
+          "marks": 10,
+          "patterns": [
+            [
+              "/app\\.post/i",
+              2
+            ],
+            [
+              "/req\\.body/i",
+              2
+            ],
+            [
+              "/400/i",
+              2
+            ],
+            [
+              "/@/i",
+              1
+            ],
+            [
+              "/201/i",
+              2
+            ],
+            [
+              "/Date\\.now/i",
+              1
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "D", "type": "essay", "title": "Section D — Long Answer", "marksLine": "10 marks",
+      "id": "D",
+      "type": "essay",
+      "title": "Section D — Long Answer",
+      "marksLine": "10 marks",
       "prompts": [
-        { "id": "d1", "prompt": "Compare callbacks, Promises, and async/await in Node.js. Use a short code snippet for each to illustrate how the same asynchronous operation (e.g., reading a file) is written. Explain why async/await is generally preferred for readability and error handling.", "rows": 16, "marks": 10 }
+        {
+          "id": "d1",
+          "prompt": "Compare callbacks, Promises, and async/await in Node.js. Use a short code snippet for each to illustrate how the same asynchronous operation (e.g., reading a file) is written. Explain why async/await is generally preferred for readability and error handling.",
+          "rows": 16,
+          "marks": 10
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

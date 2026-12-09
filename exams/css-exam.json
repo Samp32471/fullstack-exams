@@ -12,46 +12,514 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "c-a1", "question": "Which display value enables one-dimensional alignment along a main axis?", "options": ["block", "flex", "grid", "inline"], "answer": "B", "marks": 2 },
-        { "id": "c-a2", "question": "What does box-sizing: border-box do?", "options": ["Includes padding and border inside the declared width/height", "Excludes padding from the box", "Adds margin to the box", "Removes borders"], "answer": "A", "marks": 2 },
-        { "id": "c-a3", "question": "Which unit is relative to the root element's font-size?", "options": ["em", "rem", "vw", "%"], "answer": "B", "marks": 2 },
-        { "id": "c-a4", "question": "Which property creates a stacking context when set to a value other than 'auto'?", "options": ["z-index on a positioned element", "margin", "color", "padding"], "answer": "A", "marks": 2 },
-        { "id": "c-a5", "question": "What does grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) create?", "options": ["A fixed 2-column grid", "A responsive grid that fits as many ≥200px columns as possible", "A 200px-wide column repeated infinitely", "A grid with one row"], "answer": "B", "marks": 2 },
-        { "id": "c-a6", "question": "Which specificity wins: .nav a vs #nav a?", "options": [".nav a", "#nav a", "Equal", "Neither is valid"], "answer": "B", "marks": 2 },
-        { "id": "c-a7", "question": "What does the transition property do?", "options": ["Repeats an animation", "Animates changes to other properties over a duration", "Loads a stylesheet", "Adds a delay to rendering"], "answer": "B", "marks": 2 },
-        { "id": "c-a8", "question": "Which pseudo-class targets an input that has been clicked but not yet validated?", "options": [":focus", ":focus-visible", ":user-invalid", ":hover"], "answer": "C", "marks": 2 },
-        { "id": "c-a9", "question": "What does position: sticky do?", "options": ["Behaves as relative until a scroll threshold, then fixed", "Always fixed to the viewport", "Same as absolute", "Same as static"], "answer": "A", "marks": 2 },
-        { "id": "c-a10", "question": "Which function defines a CSS variable?", "options": ["var(--name)", "--name: value", "custom(name)", "variable(--name)"], "answer": "B", "marks": 2 }
+        {
+          "id": "c-a1",
+          "question": "Which display value enables one-dimensional alignment along a main axis?",
+          "options": [
+            "block",
+            "flex",
+            "grid",
+            "inline"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "c-a2",
+          "question": "What does box-sizing: border-box do?",
+          "options": [
+            "Includes padding and border inside the declared width/height",
+            "Excludes padding from the box",
+            "Adds margin to the box",
+            "Removes borders"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "c-a3",
+          "question": "Which unit is relative to the root element's font-size?",
+          "options": [
+            "em",
+            "rem",
+            "vw",
+            "%"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "c-a4",
+          "question": "Which property creates a stacking context when set to a value other than 'auto'?",
+          "options": [
+            "z-index on a positioned element",
+            "margin",
+            "color",
+            "padding"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "c-a5",
+          "question": "What does grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) create?",
+          "options": [
+            "A fixed 2-column grid",
+            "A responsive grid that fits as many ≥200px columns as possible",
+            "A 200px-wide column repeated infinitely",
+            "A grid with one row"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "c-a6",
+          "question": "Which specificity wins: .nav a vs #nav a?",
+          "options": [
+            ".nav a",
+            "#nav a",
+            "Equal",
+            "Neither is valid"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "c-a7",
+          "question": "What does the transition property do?",
+          "options": [
+            "Repeats an animation",
+            "Animates changes to other properties over a duration",
+            "Loads a stylesheet",
+            "Adds a delay to rendering"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "c-a8",
+          "question": "Which pseudo-class targets an input that has been clicked but not yet validated?",
+          "options": [
+            ":focus",
+            ":focus-visible",
+            ":user-invalid",
+            ":hover"
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "c-a9",
+          "question": "What does position: sticky do?",
+          "options": [
+            "Behaves as relative until a scroll threshold, then fixed",
+            "Always fixed to the viewport",
+            "Same as absolute",
+            "Same as static"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "c-a10",
+          "question": "Which function defines a CSS variable?",
+          "options": [
+            "var(--name)",
+            "--name: value",
+            "custom(name)",
+            "variable(--name)"
+          ],
+          "answer": "B",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "questions": [
-        { "id": "c-b1", "question": "Explain Flexbox vs Grid. When would you choose one over the other?", "rows": 5, "marks": 5, "keywords": ["flexbox", "one-dimensional", "grid", "two-dimensional", "main axis"], "minKeywords": 3 },
-        { "id": "c-b2", "question": "Describe the CSS box model. Name the four layers inside-out and explain how box-sizing changes the calculation.", "rows": 5, "marks": 5, "keywords": ["content", "padding", "border", "margin", "border-box"], "minKeywords": 3 },
-        { "id": "c-b3", "question": "Explain CSS specificity. Order the four selector types from lowest to highest specificity.", "rows": 5, "marks": 5, "keywords": ["element", "class", "id", "inline", "specificity"], "minKeywords": 2 },
-        { "id": "c-b4", "question": "Explain mobile-first responsive design. What does it mean in practice for media queries?", "rows": 5, "marks": 5, "keywords": ["mobile-first", "min-width", "media quer", "progressive", "breakpoint"], "minKeywords": 2 }
+        {
+          "id": "c-b1",
+          "question": "Explain Flexbox vs Grid. When would you choose one over the other?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "flexbox",
+            "one-dimensional",
+            "grid",
+            "two-dimensional",
+            "main axis"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "c-b2",
+          "question": "Describe the CSS box model. Name the four layers inside-out and explain how box-sizing changes the calculation.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "content",
+            "padding",
+            "border",
+            "margin",
+            "border-box"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "c-b3",
+          "question": "Explain CSS specificity. Order the four selector types from lowest to highest specificity.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "element",
+            "class",
+            "id",
+            "inline",
+            "specificity"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "c-b4",
+          "question": "Explain mobile-first responsive design. What does it mean in practice for media queries?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "mobile-first",
+            "min-width",
+            "media quer",
+            "progressive",
+            "breakpoint"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Practical Coding (12 tasks)", "marksLine": "60 marks · 5 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Practical Coding (12 tasks)",
+      "marksLine": "60 marks · 5 marks each",
       "instructions": "Write CSS for each task. Grading checks for the required properties and selectors.",
       "parts": [
-        { "id": "c-p1", "label": "Task 1 — Center a box", "prompt": "Using Flexbox, horizontally and vertically center a <div class=\"box\"> inside its parent (which is 100vh tall).", "rows": 8, "marks": 5, "patterns": [["/display\\s*:\\s*flex/i", 2], ["/justify-content\\s*:\\s*center/i", 1], ["/align-items\\s*:\\s*center/i", 1], ["/height\\s*:\\s*100vh/i", 1]] },
-        { "id": "c-p2", "label": "Task 2 — Responsive card grid", "prompt": "Write CSS for .grid so it lays cards in a responsive grid using auto-fit + minmax(minimum 220px, 1fr) with a 1rem gap.", "rows": 6, "marks": 5, "patterns": [["/display\\s*:\\s*grid/i", 1], ["/auto-fit/i", 1], ["/minmax\\(\\s*220px/i", 2], ["/gap\\s*:/i", 1]] },
-        { "id": "c-p3", "label": "Task 3 — Sticky header", "prompt": "Write CSS for header.site so it sticks to the top of the viewport while scrolling, with a background colour and z-index of 100.", "rows": 6, "marks": 5, "patterns": [["/position\\s*:\\s*sticky/i", 2], ["/top\\s*:\\s*0/i", 1], ["/background/i", 1], ["/z-index\\s*:\\s*100/i", 1]] },
-        { "id": "c-p4", "label": "Task 4 — Gradient button", "prompt": "Style a <button> with a linear-gradient background, white text, no border, 8px border-radius, 12px 24px padding, and a cursor:pointer. Add a :hover rule that darkens it via filter: brightness(0.9).", "rows": 10, "marks": 5, "patterns": [["/linear-gradient\\(/i", 1], ["/color\\s*:\\s*(white|#fff)/i", 1], ["/border-radius\\s*:\\s*8px/i", 1], ["/:hover/i", 1], ["/brightness\\(/i", 1]] },
-        { "id": "c-p5", "label": "Task 5 — Aspect-ratio image", "prompt": "Write CSS for .thumb img so it keeps a 16:9 aspect ratio, fills the container width, and uses object-fit: cover.", "rows": 6, "marks": 5, "patterns": [["/aspect-ratio\\s*:\\s*16\\s*\\/\\s*9/i", 2], ["/width\\s*:\\s*100%/i", 1], ["/object-fit\\s*:\\s*cover/i", 2]] },
-        { "id": "c-p6", "label": "Task 6 — Theme with CSS variables", "prompt": "Define --primary-color and --bg-color on :root. Use var() to apply the primary colour to .btn (background) and the background colour to body.", "rows": 10, "marks": 5, "patterns": [["/:root/i", 1], ["/--primary-color/i", 1], ["/--bg-color/i", 1], ["/var\\(--primary-color\\)/i", 1], ["/var\\(--bg-color\\)/i", 1]] },
-        { "id": "c-p7", "label": "Task 7 — Media query breakpoint", "prompt": "Write a media query that applies at 900px and above, giving .container a max-width of 1200px and a margin: 0 auto.", "rows": 6, "marks": 5, "patterns": [["/@media/i", 1], ["/min-width\\s*:\\s*900px/i", 2], ["/max-width\\s*:\\s*1200px/i", 1], ["/margin\\s*:\\s*0\\s+auto/i", 1]] },
-        { "id": "c-p8", "label": "Task 8 — Grid layout with named areas", "prompt": "Write a grid with grid-template-areas defining: header, sidebar, main, footer — where header and footer span the full width and sidebar sits left of main.", "rows": 10, "marks": 5, "patterns": [["/display\\s*:\\s*grid/i", 1], ["/grid-template-areas/i", 2], ["/grid-area\\s*:/i", 1], ["/grid-template-columns/i", 1]] },
-        { "id": "c-p9", "label": "Task 9 — Text truncation", "prompt": "Write CSS for .truncate that limits text to a single line, adds an ellipsis, and prevents wrapping. Use the three required properties together.", "rows": 6, "marks": 5, "patterns": [["/white-space\\s*:\\s*nowrap/i", 1], ["/overflow\\s*:\\s*hidden/i", 1], ["/text-overflow\\s*:\\s*ellipsis/i", 2], ["/overflow\\s*:/i", 1]] },
-        { "id": "c-p10", "label": "Task 10 — Responsive navbar", "prompt": "Write CSS for nav.main using Flexbox with space-between alignment, items centred vertically, and flex-wrap: wrap so it wraps on small screens.", "rows": 8, "marks": 5, "patterns": [["/display\\s*:\\s*flex/i", 1], ["/justify-content\\s*:\\s*space-between/i", 1], ["/align-items\\s*:\\s*center/i", 1], ["/flex-wrap\\s*:\\s*wrap/i", 2]] },
-        { "id": "c-p11", "label": "Task 11 — Animated spinner", "prompt": "Write a @keyframes spin that rotates from 0deg to 360deg, and CSS for .spinner with an animation using spin, 1 second, linear, infinite.", "rows": 8, "marks": 5, "patterns": [["/@keyframes/i", 1], ["/rotate\\(/i", 1], ["/360deg/i", 1], ["/animation/i", 1], ["/infinite/i", 1]] },
-        { "id": "c-p12", "label": "Task 12 — Glass-morphism card", "prompt": "Write CSS for .glass: background rgba(255,255,255,0.2), backdrop-filter: blur(10px), 1px solid rgba(255,255,255,0.3) border, 16px border-radius, and a soft box-shadow.", "rows": 8, "marks": 5, "patterns": [["/rgba\\s*\\(\\s*255\\s*,\\s*255\\s*,\\s*255\\s*,\\s*0?\\.2/i", 1], ["/backdrop-filter\\s*:\\s*blur/i", 2], ["/border-radius\\s*:\\s*16px/i", 1], ["/box-shadow/i", 1]] }
+        {
+          "id": "c-p1",
+          "label": "Task 1 — Center a box",
+          "prompt": "Using Flexbox, horizontally and vertically center a <div class=\"box\"> inside its parent (which is 100vh tall).",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/display\\s*:\\s*flex/i",
+              2
+            ],
+            [
+              "/justify-content\\s*:\\s*center/i",
+              1
+            ],
+            [
+              "/align-items\\s*:\\s*center/i",
+              1
+            ],
+            [
+              "/height\\s*:\\s*100vh/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p2",
+          "label": "Task 2 — Responsive card grid",
+          "prompt": "Write CSS for .grid so it lays cards in a responsive grid using auto-fit + minmax(minimum 220px, 1fr) with a 1rem gap.",
+          "rows": 6,
+          "marks": 5,
+          "patterns": [
+            [
+              "/display\\s*:\\s*grid/i",
+              1
+            ],
+            [
+              "/auto-fit/i",
+              1
+            ],
+            [
+              "/minmax\\(\\s*220px/i",
+              2
+            ],
+            [
+              "/gap\\s*:/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p3",
+          "label": "Task 3 — Sticky header",
+          "prompt": "Write CSS for header.site so it sticks to the top of the viewport while scrolling, with a background colour and z-index of 100.",
+          "rows": 6,
+          "marks": 5,
+          "patterns": [
+            [
+              "/position\\s*:\\s*sticky/i",
+              2
+            ],
+            [
+              "/top\\s*:\\s*0/i",
+              1
+            ],
+            [
+              "/background/i",
+              1
+            ],
+            [
+              "/z-index\\s*:\\s*100/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p4",
+          "label": "Task 4 — Gradient button",
+          "prompt": "Style a <button> with a linear-gradient background, white text, no border, 8px border-radius, 12px 24px padding, and a cursor:pointer. Add a :hover rule that darkens it via filter: brightness(0.9).",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/linear-gradient\\(/i",
+              1
+            ],
+            [
+              "/color\\s*:\\s*(white|#fff)/i",
+              1
+            ],
+            [
+              "/border-radius\\s*:\\s*8px/i",
+              1
+            ],
+            [
+              "/:hover/i",
+              1
+            ],
+            [
+              "/brightness\\(/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p5",
+          "label": "Task 5 — Aspect-ratio image",
+          "prompt": "Write CSS for .thumb img so it keeps a 16:9 aspect ratio, fills the container width, and uses object-fit: cover.",
+          "rows": 6,
+          "marks": 5,
+          "patterns": [
+            [
+              "/aspect-ratio\\s*:\\s*16\\s*\\/\\s*9/i",
+              2
+            ],
+            [
+              "/width\\s*:\\s*100%/i",
+              1
+            ],
+            [
+              "/object-fit\\s*:\\s*cover/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c-p6",
+          "label": "Task 6 — Theme with CSS variables",
+          "prompt": "Define --primary-color and --bg-color on :root. Use var() to apply the primary colour to .btn (background) and the background colour to body.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/:root/i",
+              1
+            ],
+            [
+              "/--primary-color/i",
+              1
+            ],
+            [
+              "/--bg-color/i",
+              1
+            ],
+            [
+              "/var\\(--primary-color\\)/i",
+              1
+            ],
+            [
+              "/var\\(--bg-color\\)/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p7",
+          "label": "Task 7 — Media query breakpoint",
+          "prompt": "Write a media query that applies at 900px and above, giving .container a max-width of 1200px and a margin: 0 auto.",
+          "rows": 6,
+          "marks": 5,
+          "patterns": [
+            [
+              "/@media/i",
+              1
+            ],
+            [
+              "/min-width\\s*:\\s*900px/i",
+              2
+            ],
+            [
+              "/max-width\\s*:\\s*1200px/i",
+              1
+            ],
+            [
+              "/margin\\s*:\\s*0\\s+auto/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p8",
+          "label": "Task 8 — Grid layout with named areas",
+          "prompt": "Write a grid with grid-template-areas defining: header, sidebar, main, footer — where header and footer span the full width and sidebar sits left of main.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/display\\s*:\\s*grid/i",
+              1
+            ],
+            [
+              "/grid-template-areas/i",
+              2
+            ],
+            [
+              "/grid-area\\s*:/i",
+              1
+            ],
+            [
+              "/grid-template-columns/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p9",
+          "label": "Task 9 — Text truncation",
+          "prompt": "Write CSS for .truncate that limits text to a single line, adds an ellipsis, and prevents wrapping. Use the three required properties together.",
+          "rows": 6,
+          "marks": 5,
+          "patterns": [
+            [
+              "/white-space\\s*:\\s*nowrap/i",
+              1
+            ],
+            [
+              "/overflow\\s*:\\s*hidden/i",
+              1
+            ],
+            [
+              "/text-overflow\\s*:\\s*ellipsis/i",
+              2
+            ],
+            [
+              "/overflow\\s*:/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p10",
+          "label": "Task 10 — Responsive navbar",
+          "prompt": "Write CSS for nav.main using Flexbox with space-between alignment, items centred vertically, and flex-wrap: wrap so it wraps on small screens.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/display\\s*:\\s*flex/i",
+              1
+            ],
+            [
+              "/justify-content\\s*:\\s*space-between/i",
+              1
+            ],
+            [
+              "/align-items\\s*:\\s*center/i",
+              1
+            ],
+            [
+              "/flex-wrap\\s*:\\s*wrap/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c-p11",
+          "label": "Task 11 — Animated spinner",
+          "prompt": "Write a @keyframes spin that rotates from 0deg to 360deg, and CSS for .spinner with an animation using spin, 1 second, linear, infinite.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/@keyframes/i",
+              1
+            ],
+            [
+              "/rotate\\(/i",
+              1
+            ],
+            [
+              "/360deg/i",
+              1
+            ],
+            [
+              "/animation/i",
+              1
+            ],
+            [
+              "/infinite/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c-p12",
+          "label": "Task 12 — Glass-morphism card",
+          "prompt": "Write CSS for .glass: background rgba(255,255,255,0.2), backdrop-filter: blur(10px), 1px solid rgba(255,255,255,0.3) border, 16px border-radius, and a soft box-shadow.",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/rgba\\s*\\(\\s*255\\s*,\\s*255\\s*,\\s*255\\s*,\\s*0?\\.2/i",
+              1
+            ],
+            [
+              "/backdrop-filter\\s*:\\s*blur/i",
+              2
+            ],
+            [
+              "/border-radius\\s*:\\s*16px/i",
+              1
+            ],
+            [
+              "/box-shadow/i",
+              1
+            ]
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

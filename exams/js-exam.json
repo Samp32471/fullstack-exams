@@ -12,46 +12,522 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "j-a1", "question": "Which best describes a closure?", "options": ["A function that returns a Promise", "A function that retains access to its lexical scope after the outer function returns", "A way to close the browser", "A variable declared with let"], "answer": "B", "marks": 2 },
-        { "id": "j-a2", "question": "What does Promise.all do when one of its promises rejects?", "options": ["Waits for all promises to settle", "Rejects immediately with that reason", "Returns an array of all results anyway", "Ignores the rejection"], "answer": "B", "marks": 2 },
-        { "id": "j-a3", "question": "What does Array.prototype.map return?", "options": ["The original array mutated", "A new array of the same length with results", "A single value", "undefined"], "answer": "B", "marks": 2 },
-        { "id": "j-a4", "question": "Which array method is best for summing values in an array?", "options": [".map", ".filter", ".reduce", ".forEach"], "answer": "C", "marks": 2 },
-        { "id": "j-a5", "question": "What does event.stopPropagation() do?", "options": ["Prevents the browser's default action", "Stops the event from bubbling to parent listeners", "Removes all listeners", "Rethrows the event"], "answer": "B", "marks": 2 },
-        { "id": "j-a6", "question": "What is event delegation?", "options": ["Attaching a listener to every child", "Attaching one listener to a parent and using bubbling to handle children", "Using capture phase only", "Cancelling the event"], "answer": "B", "marks": 2 },
-        { "id": "j-a7", "question": "What does localStorage store?", "options": ["Objects and arrays natively", "Only strings", "Only numbers", "Any JavaScript value"], "answer": "B", "marks": 2 },
-        { "id": "j-a8", "question": "In order, which is the correct sequence for a Promise?", "options": ["pending → rejected → fulfilled", "pending → fulfilled or rejected", "fulfilled → pending → rejected", "rejected → pending"], "answer": "B", "marks": 2 },
-        { "id": "j-a9", "question": "What does async do to a function's return value?", "options": ["Wraps it in a Promise", "Converts it to a string", "Blocks the event loop", "Makes it run twice"], "answer": "A", "marks": 2 },
-        { "id": "j-a10", "question": "Which is NOT a valid way to create a function?", "options": ["function f() {}", "const f = function() {}", "const f = () => {}", "function f[] {}"], "answer": "D", "marks": 2 }
+        {
+          "id": "j-a1",
+          "question": "Which best describes a closure?",
+          "options": [
+            "A function that returns a Promise",
+            "A function that retains access to its lexical scope after the outer function returns",
+            "A way to close the browser",
+            "A variable declared with let"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a2",
+          "question": "What does Promise.all do when one of its promises rejects?",
+          "options": [
+            "Waits for all promises to settle",
+            "Rejects immediately with that reason",
+            "Returns an array of all results anyway",
+            "Ignores the rejection"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a3",
+          "question": "What does Array.prototype.map return?",
+          "options": [
+            "The original array mutated",
+            "A new array of the same length with results",
+            "A single value",
+            "undefined"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a4",
+          "question": "Which array method is best for summing values in an array?",
+          "options": [
+            ".map",
+            ".filter",
+            ".reduce",
+            ".forEach"
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "j-a5",
+          "question": "What does event.stopPropagation() do?",
+          "options": [
+            "Prevents the browser's default action",
+            "Stops the event from bubbling to parent listeners",
+            "Removes all listeners",
+            "Rethrows the event"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a6",
+          "question": "What is event delegation?",
+          "options": [
+            "Attaching a listener to every child",
+            "Attaching one listener to a parent and using bubbling to handle children",
+            "Using capture phase only",
+            "Cancelling the event"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a7",
+          "question": "What does localStorage store?",
+          "options": [
+            "Objects and arrays natively",
+            "Only strings",
+            "Only numbers",
+            "Any JavaScript value"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a8",
+          "question": "In order, which is the correct sequence for a Promise?",
+          "options": [
+            "pending → rejected → fulfilled",
+            "pending → fulfilled or rejected",
+            "fulfilled → pending → rejected",
+            "rejected → pending"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "j-a9",
+          "question": "What does async do to a function's return value?",
+          "options": [
+            "Wraps it in a Promise",
+            "Converts it to a string",
+            "Blocks the event loop",
+            "Makes it run twice"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "j-a10",
+          "question": "Which is NOT a valid way to create a function?",
+          "options": [
+            "function f() {}",
+            "const f = function() {}",
+            "const f = () => {}",
+            "function f[] {}"
+          ],
+          "answer": "D",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "questions": [
-        { "id": "j-b1", "question": "Explain what a closure is. Give a short example where the closure captures a counter variable.", "rows": 6, "marks": 5, "keywords": ["closure", "scope", "return", "inner function", "variable"], "minKeywords": 3 },
-        { "id": "j-b2", "question": "Compare == and === in JavaScript. Give one example where == behaves unexpectedly.", "rows": 5, "marks": 5, "keywords": ["===", "==", "coercion", "type", "strict"], "minKeywords": 2 },
-        { "id": "j-b3", "question": "Explain event bubbling and how event delegation uses it. Give one real-world use case.", "rows": 5, "marks": 5, "keywords": ["bubbl", "delegation", "parent", "listener", "target"], "minKeywords": 3 },
-        { "id": "j-b4", "question": "Explain the difference between async/await and .then().catch(). Which is preferred and why?", "rows": 6, "marks": 5, "keywords": ["async", "await", "then", "promise", "readab"], "minKeywords": 3 }
+        {
+          "id": "j-b1",
+          "question": "Explain what a closure is. Give a short example where the closure captures a counter variable.",
+          "rows": 6,
+          "marks": 5,
+          "keywords": [
+            "closure",
+            "scope",
+            "return",
+            "inner function",
+            "variable"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "j-b2",
+          "question": "Compare == and === in JavaScript. Give one example where == behaves unexpectedly.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "===",
+            "==",
+            "coercion",
+            "type",
+            "strict"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "j-b3",
+          "question": "Explain event bubbling and how event delegation uses it. Give one real-world use case.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "bubbl",
+            "delegation",
+            "parent",
+            "listener",
+            "target"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "j-b4",
+          "question": "Explain the difference between async/await and .then().catch(). Which is preferred and why?",
+          "rows": 6,
+          "marks": 5,
+          "keywords": [
+            "async",
+            "await",
+            "then",
+            "promise",
+            "readab"
+          ],
+          "minKeywords": 3
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Practical Coding (12 tasks)", "marksLine": "60 marks · 5 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Practical Coding (12 tasks)",
+      "marksLine": "60 marks · 5 marks each",
       "instructions": "Write working JavaScript for each task. Grading checks for the required constructs.",
       "parts": [
-        { "id": "j-p1", "label": "Task 1 — Debounce", "prompt": "Write debounce(fn, delayMs) that returns a function which delays fn until delayMs has passed since the last call. Preserve arguments with rest/spread.", "rows": 10, "marks": 5, "patterns": [["/(function|const)\\s+debounce/i", 1], ["/setTimeout/i", 1], ["/clearTimeout/i", 2], ["/\\.\\.\\.args|rest/i", 1]] },
-        { "id": "j-p2", "label": "Task 2 — Deep clone", "prompt": "Write deepClone(value) that returns a deep copy of a value. Handle objects, arrays, and primitives (function is fine if it works for JSON-serialisable values, or use structuredClone).", "rows": 8, "marks": 5, "patterns": [["/(function|const)\\s+deepClone/i", 1], ["/structuredClone|JSON\\.parse\\(JSON\\.stringify/i", 2], ["/return/i", 1], ["/typeof|Array\\.isArray/i", 1]] },
-        { "id": "j-p3", "label": "Task 3 — groupBy", "prompt": "Write groupBy(items, keyFn) that returns an object grouping the items by keyFn(item). Example: groupBy([{role:'a'},{role:'b'},{role:'a'}], x => x.role) → { a: [...], b: [...] }.", "rows": 10, "marks": 5, "patterns": [["/(function|const)\\s+groupBy/i", 1], ["/reduce|forEach/i", 1], ["/\\.push/", 1], ["/return/i", 1], ["/keyFn/i", 1]] },
-        { "id": "j-p4", "label": "Task 4 — Flatten array", "prompt": "Write flatten(arr) that recursively flattens nested arrays into a single-level array. Example: flatten([1,[2,[3,[4]]]]) → [1,2,3,4]. Do not use Array.flat().", "rows": 8, "marks": 5, "patterns": [["/(function|const)\\s+flatten/i", 1], ["/Array\\.isArray|reduce|concat/i", 2], ["/return/i", 1], ["/!Array\\.prototype\\.flat/", 1]] },
-        { "id": "j-p5", "label": "Task 5 — Promise.allSettled wrapper", "prompt": "Write settleAll(promises) that takes an array of promises and resolves with an array of {status:'fulfilled', value} or {status:'rejected', reason}. You may wrap each promise in .then/.catch.", "rows": 10, "marks": 5, "patterns": [["/(function|const)\\s+settleAll/i", 1], ["/\\.then/i", 1], ["/\\.catch/i", 1], ["/Promise\\.all/i", 1], ["/status\\s*:/i", 1]] },
-        { "id": "j-p6", "label": "Task 6 — Event delegation for dynamic list", "prompt": "Given <ul id=\"list\">, write one listener on the <ul> that handles clicks on <li> elements and logs their textContent. Must work for <li> elements added after the listener is attached.", "rows": 10, "marks": 5, "patterns": [["/addEventListener/i", 1], ["/getElementById|querySelector/i", 1], ["/event\\.target|e\\.target/i", 2], ["/closest|tagName/i", 1]] },
-        { "id": "j-p7", "label": "Task 7 — Form validation with regex", "prompt": "Write validateEmail(email) that returns true only if the email matches a reasonable pattern (contains '@' and a '.' after it). Then write validatePassword(pw) that returns true only if it has at least 8 chars and at least one digit.", "rows": 10, "marks": 5, "patterns": [["/(function|const)\\s+validateEmail/i", 1], ["/(function|const)\\s+validatePassword/i", 1], ["/@/i", 1], ["/\\d|\\\\d/i", 1], ["/length\\s*>=\\s*8/i", 1]] },
-        { "id": "j-p8", "label": "Task 8 — localStorage CRUD for a to-do list", "prompt": "Write addTodo(text), getTodos(), clearTodos() functions that persist a to-do array in localStorage under the key 'todos'. addTodo should push and save; getTodos should parse and return the array (or []).", "rows": 12, "marks": 5, "patterns": [["/localStorage/i", 2], ["/JSON\\.parse/i", 1], ["/JSON\\.stringify/i", 1], ["/todos/i", 1]] },
-        { "id": "j-p9", "label": "Task 9 — IntersectionObserver lazy load", "prompt": "Write an IntersectionObserver that, when an <img data-src> enters the viewport, sets its src to data-src, and then unobserves it. Include a fallback that loads all images if IntersectionObserver is unavailable.", "rows": 14, "marks": 5, "patterns": [["/IntersectionObserver/i", 2], ["/data-src|dataset\\.src/i", 1], ["/\\.observe|\\.unobserve/i", 1], ["/typeof\\s+IntersectionObserver/i", 1]] },
-        { "id": "j-p10", "label": "Task 10 — Fetch with retry", "prompt": "Write fetchWithRetry(url, retries) that fetches url, retries up to retries times on network failure or non-OK response, and returns the JSON on success. Use async/await with try/catch.", "rows": 14, "marks": 5, "patterns": [["/async/i", 1], ["/fetch\\(/i", 1], ["/try|catch/i", 2], ["/retr/i", 1]] },
-        { "id": "j-p11", "label": "Task 11 — memoize", "prompt": "Write memoize(fn) that caches results by the first argument. Repeated calls with the same argument must return the cached value without re-invoking fn.", "rows": 10, "marks": 5, "patterns": [["/(function|const)\\s+memoize/i", 1], ["/Map|\\{\\}/i", 1], ["/\\.has|\\.get/i", 1], ["/\\.set/i", 1], ["/return/i", 1]] },
-        { "id": "j-p12", "label": "Task 12 — Custom element (Web Component)", "prompt": "Define a custom element <hello-card> whose class extends HTMLElement, uses connectedCallback to set innerHTML to an h2 reading 'Hello' plus a paragraph, and register it with customElements.define.", "rows": 14, "marks": 5, "patterns": [["/class\\s+\\w+\\s+extends\\s+HTMLElement/i", 2], ["/connectedCallback/i", 1], ["/innerHTML|textContent/i", 1], ["/customElements\\.define/i", 1]] }
+        {
+          "id": "j-p1",
+          "label": "Task 1 — Debounce",
+          "prompt": "Write debounce(fn, delayMs) that returns a function which delays fn until delayMs has passed since the last call. Preserve arguments with rest/spread.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+debounce/i",
+              1
+            ],
+            [
+              "/setTimeout/i",
+              1
+            ],
+            [
+              "/clearTimeout/i",
+              2
+            ],
+            [
+              "/\\.\\.\\.args|rest/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p2",
+          "label": "Task 2 — Deep clone",
+          "prompt": "Write deepClone(value) that returns a deep copy of a value. Handle objects, arrays, and primitives (function is fine if it works for JSON-serialisable values, or use structuredClone).",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+deepClone/i",
+              1
+            ],
+            [
+              "/structuredClone|JSON\\.parse\\(JSON\\.stringify/i",
+              2
+            ],
+            [
+              "/return/i",
+              1
+            ],
+            [
+              "/typeof|Array\\.isArray/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p3",
+          "label": "Task 3 — groupBy",
+          "prompt": "Write groupBy(items, keyFn) that returns an object grouping the items by keyFn(item). Example: groupBy([{role:'a'},{role:'b'},{role:'a'}], x => x.role) → { a: [...], b: [...] }.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+groupBy/i",
+              1
+            ],
+            [
+              "/reduce|forEach/i",
+              1
+            ],
+            [
+              "/\\.push/",
+              1
+            ],
+            [
+              "/return/i",
+              1
+            ],
+            [
+              "/keyFn/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p4",
+          "label": "Task 4 — Flatten array",
+          "prompt": "Write flatten(arr) that recursively flattens nested arrays into a single-level array. Example: flatten([1,[2,[3,[4]]]]) → [1,2,3,4]. Do not use Array.flat().",
+          "rows": 8,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+flatten/i",
+              1
+            ],
+            [
+              "/Array\\.isArray|reduce|concat/i",
+              2
+            ],
+            [
+              "/return/i",
+              1
+            ],
+            [
+              "/!Array\\.prototype\\.flat/",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p5",
+          "label": "Task 5 — Promise.allSettled wrapper",
+          "prompt": "Write settleAll(promises) that takes an array of promises and resolves with an array of {status:'fulfilled', value} or {status:'rejected', reason}. You may wrap each promise in .then/.catch.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+settleAll/i",
+              1
+            ],
+            [
+              "/\\.then/i",
+              1
+            ],
+            [
+              "/\\.catch/i",
+              1
+            ],
+            [
+              "/Promise\\.all/i",
+              1
+            ],
+            [
+              "/status\\s*:/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p6",
+          "label": "Task 6 — Event delegation for dynamic list",
+          "prompt": "Given <ul id=\"list\">, write one listener on the <ul> that handles clicks on <li> elements and logs their textContent. Must work for <li> elements added after the listener is attached.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/addEventListener/i",
+              1
+            ],
+            [
+              "/getElementById|querySelector/i",
+              1
+            ],
+            [
+              "/event\\.target|e\\.target/i",
+              2
+            ],
+            [
+              "/closest|tagName/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p7",
+          "label": "Task 7 — Form validation with regex",
+          "prompt": "Write validateEmail(email) that returns true only if the email matches a reasonable pattern (contains '@' and a '.' after it). Then write validatePassword(pw) that returns true only if it has at least 8 chars and at least one digit.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+validateEmail/i",
+              1
+            ],
+            [
+              "/(function|const)\\s+validatePassword/i",
+              1
+            ],
+            [
+              "/@/i",
+              1
+            ],
+            [
+              "/\\d|\\\\d/i",
+              1
+            ],
+            [
+              "/length\\s*>=\\s*8/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p8",
+          "label": "Task 8 — localStorage CRUD for a to-do list",
+          "prompt": "Write addTodo(text), getTodos(), clearTodos() functions that persist a to-do array in localStorage under the key 'todos'. addTodo should push and save; getTodos should parse and return the array (or []).",
+          "rows": 12,
+          "marks": 5,
+          "patterns": [
+            [
+              "/localStorage/i",
+              2
+            ],
+            [
+              "/JSON\\.parse/i",
+              1
+            ],
+            [
+              "/JSON\\.stringify/i",
+              1
+            ],
+            [
+              "/todos/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p9",
+          "label": "Task 9 — IntersectionObserver lazy load",
+          "prompt": "Write an IntersectionObserver that, when an <img data-src> enters the viewport, sets its src to data-src, and then unobserves it. Include a fallback that loads all images if IntersectionObserver is unavailable.",
+          "rows": 14,
+          "marks": 5,
+          "patterns": [
+            [
+              "/IntersectionObserver/i",
+              2
+            ],
+            [
+              "/data-src|dataset\\.src/i",
+              1
+            ],
+            [
+              "/\\.observe|\\.unobserve/i",
+              1
+            ],
+            [
+              "/typeof\\s+IntersectionObserver/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p10",
+          "label": "Task 10 — Fetch with retry",
+          "prompt": "Write fetchWithRetry(url, retries) that fetches url, retries up to retries times on network failure or non-OK response, and returns the JSON on success. Use async/await with try/catch.",
+          "rows": 14,
+          "marks": 5,
+          "patterns": [
+            [
+              "/async/i",
+              1
+            ],
+            [
+              "/fetch\\(/i",
+              1
+            ],
+            [
+              "/try|catch/i",
+              2
+            ],
+            [
+              "/retr/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p11",
+          "label": "Task 11 — memoize",
+          "prompt": "Write memoize(fn) that caches results by the first argument. Repeated calls with the same argument must return the cached value without re-invoking fn.",
+          "rows": 10,
+          "marks": 5,
+          "patterns": [
+            [
+              "/(function|const)\\s+memoize/i",
+              1
+            ],
+            [
+              "/Map|\\{\\}/i",
+              1
+            ],
+            [
+              "/\\.has|\\.get/i",
+              1
+            ],
+            [
+              "/\\.set/i",
+              1
+            ],
+            [
+              "/return/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "j-p12",
+          "label": "Task 12 — Custom element (Web Component)",
+          "prompt": "Define a custom element <hello-card> whose class extends HTMLElement, uses connectedCallback to set innerHTML to an h2 reading 'Hello' plus a paragraph, and register it with customElements.define.",
+          "rows": 14,
+          "marks": 5,
+          "patterns": [
+            [
+              "/class\\s+\\w+\\s+extends\\s+HTMLElement/i",
+              2
+            ],
+            [
+              "/connectedCallback/i",
+              1
+            ],
+            [
+              "/innerHTML|textContent/i",
+              1
+            ],
+            [
+              "/customElements\\.define/i",
+              1
+            ]
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

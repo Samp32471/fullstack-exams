@@ -11,60 +11,418 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "a1", "question": "Which HTTP method is idempotent but can still modify the resource it targets?", "options": ["POST", "PUT", "GET", "PATCH"], "answer": "B", "marks": 2 },
-        { "id": "a2", "question": "In JavaScript, which best describes the difference between let and const?", "options": ["const is immutable in value and reference.", "const prevents reassignment, but objects it points to can still be mutated.", "let is function-scoped.", "They are identical."], "answer": "B", "marks": 2 },
-        { "id": "a3", "question": "Which Express middleware is required to parse application/json bodies into req.body?", "options": ["express.urlencoded()", "express.json()", "express.static()", "body-parser.text()"], "answer": "B", "marks": 2 },
-        { "id": "a4", "question": "What does git pull do?", "options": ["Only downloads commits.", "Fetches from remote and merges into the current branch.", "Creates a new branch.", "Reverts the last commit."], "answer": "B", "marks": 2 },
-        { "id": "a5", "question": "Which PostgreSQL statement removes all rows but keeps the table structure?", "options": ["DROP TABLE", "TRUNCATE TABLE", "ALTER TABLE", "CREATE TABLE"], "answer": "B", "marks": 2 },
-        { "id": "a6", "question": "In SQL, COUNT(*) vs COUNT(column) differ because:", "options": ["COUNT(*) counts rows; COUNT(column) ignores NULLs in that column.", "They are identical.", "COUNT(column) counts only distinct values.", "COUNT(*) requires GROUP BY."], "answer": "A", "marks": 2 },
-        { "id": "a7", "question": "Which status code should a REST API return when validation fails?", "options": ["200", "201", "400", "500"], "answer": "C", "marks": 2 },
-        { "id": "a8", "question": "In Express, calling next(err) from a route:", "options": ["Sends a 200 response.", "Skips to the next matching route.", "Passes to the error-handling middleware with signature (err, req, res, next).", "Throws a syntax error."], "answer": "C", "marks": 2 },
-        { "id": "a9", "question": "In Git, the difference between git fetch and git pull is:", "options": ["They are identical.", "git fetch downloads only; git pull = fetch + merge.", "git pull does not touch the remote.", "git fetch creates a commit."], "answer": "B", "marks": 2 },
-        { "id": "a10", "question": "Which of these is a safe way to store a password in PostgreSQL?", "options": ["Plain text, to allow lookups.", "Base64-encoded string.", "A salted hash produced by bcrypt/argon2.", "Encrypted with the app's public key."], "answer": "C", "marks": 2 }
+        {
+          "id": "a1",
+          "question": "Which HTTP method is idempotent but can still modify the resource it targets?",
+          "options": [
+            "POST",
+            "PUT",
+            "GET",
+            "PATCH"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a2",
+          "question": "In JavaScript, which best describes the difference between let and const?",
+          "options": [
+            "const is immutable in value and reference.",
+            "const prevents reassignment, but objects it points to can still be mutated.",
+            "let is function-scoped.",
+            "They are identical."
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a3",
+          "question": "Which Express middleware is required to parse application/json bodies into req.body?",
+          "options": [
+            "express.urlencoded()",
+            "express.json()",
+            "express.static()",
+            "body-parser.text()"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a4",
+          "question": "What does git pull do?",
+          "options": [
+            "Only downloads commits.",
+            "Fetches from remote and merges into the current branch.",
+            "Creates a new branch.",
+            "Reverts the last commit."
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a5",
+          "question": "Which PostgreSQL statement removes all rows but keeps the table structure?",
+          "options": [
+            "DROP TABLE",
+            "TRUNCATE TABLE",
+            "ALTER TABLE",
+            "CREATE TABLE"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a6",
+          "question": "In SQL, COUNT(*) vs COUNT(column) differ because:",
+          "options": [
+            "COUNT(*) counts rows; COUNT(column) ignores NULLs in that column.",
+            "They are identical.",
+            "COUNT(column) counts only distinct values.",
+            "COUNT(*) requires GROUP BY."
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "a7",
+          "question": "Which status code should a REST API return when validation fails?",
+          "options": [
+            "200",
+            "201",
+            "400",
+            "500"
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "a8",
+          "question": "In Express, calling next(err) from a route:",
+          "options": [
+            "Sends a 200 response.",
+            "Skips to the next matching route.",
+            "Passes to the error-handling middleware with signature (err, req, res, next).",
+            "Throws a syntax error."
+          ],
+          "answer": "C",
+          "marks": 2
+        },
+        {
+          "id": "a9",
+          "question": "In Git, the difference between git fetch and git pull is:",
+          "options": [
+            "They are identical.",
+            "git fetch downloads only; git pull = fetch + merge.",
+            "git pull does not touch the remote.",
+            "git fetch creates a commit."
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a10",
+          "question": "Which of these is a safe way to store a password in PostgreSQL?",
+          "options": [
+            "Plain text, to allow lookups.",
+            "Base64-encoded string.",
+            "A salted hash produced by bcrypt/argon2.",
+            "Encrypted with the app's public key."
+          ],
+          "answer": "C",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "questions": [
-        { "id": "b1", "question": "Explain the request–response cycle in a full-stack web application, naming the role of the browser, the API, the Node.js/Express server, and the PostgreSQL database.", "rows": 5, "marks": 5, "keywords": ["browser", "request", "response", "server", "database"], "minKeywords": 3 },
-        { "id": "b2", "question": "What is the difference between git merge and git rebase? When would you choose each?", "rows": 5, "marks": 5, "keywords": ["merge", "rebase", "commit", "history"], "minKeywords": 2 },
-        { "id": "b3", "question": "Explain environment variables and the .env file. Why must .env be in .gitignore, and how do you load them in a Node.js app with dotenv?", "rows": 5, "marks": 5, "keywords": ["environment", ".env", "gitignore", "dotenv"], "minKeywords": 2 },
-        { "id": "b4", "question": "Explain SQL transactions and the difference between COMMIT and ROLLBACK. Give a scenario where a transaction is essential.", "rows": 5, "marks": 5, "keywords": ["commit", "rollback", "transaction", "atomic"], "minKeywords": 2 }
+        {
+          "id": "b1",
+          "question": "Explain the request–response cycle in a full-stack web application, naming the role of the browser, the API, the Node.js/Express server, and the PostgreSQL database.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "browser",
+            "request",
+            "response",
+            "server",
+            "database"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "b2",
+          "question": "What is the difference between git merge and git rebase? When would you choose each?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "merge",
+            "rebase",
+            "commit",
+            "history"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b3",
+          "question": "Explain environment variables and the .env file. Why must .env be in .gitignore, and how do you load them in a Node.js app with dotenv?",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "environment",
+            ".env",
+            "gitignore",
+            "dotenv"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b4",
+          "question": "Explain SQL transactions and the difference between COMMIT and ROLLBACK. Give a scenario where a transaction is essential.",
+          "rows": 5,
+          "marks": 5,
+          "keywords": [
+            "commit",
+            "rollback",
+            "transaction",
+            "atomic"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Application / Scenario", "marksLine": "20 marks · 10 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application / Scenario",
+      "marksLine": "20 marks · 10 marks each",
       "instructions": "Answer both scenarios in full.",
       "parts": [
-        { "id": "c1", "label": "Scenario 1 — User Registration Flow", "prompt": "Design the flow for a user registering on a site. Cover: (1) front-end fields, client-side validation, and how the form submits; (2) API endpoint, HTTP method, request body; (3) what the Express handler must check before saving; (4) the database table and constraints; (5) the status codes and body shape returned on success and failure. Code snippets or a numbered flow are both acceptable — be specific.", "rows": 14, "marks": 10, "patterns": [["/post/i", 1], ["/email/i", 1], ["/password/i", 1], ["/400/i", 1], ["/(201|409)/i", 1], ["/hash|bcrypt/i", 2], ["/unique/i", 1], ["/express|app\\./i", 2]] },
-        { "id": "c2", "label": "Scenario 2 — Resolving a Git Conflict", "prompt": "You are on branch feature/login and you run git pull origin main. Git reports a merge conflict in server.js. List the steps you take to resolve it (in order), explain what the markers <<<<<<<, =======, >>>>>>> mean, and finish with the commands to commit and push the resolution.", "rows": 12, "marks": 10, "patterns": [["/<<<<<<<|<<<<<|<<<<</i", 2], ["/======/i", 1], ["/>>>>>>>|>>>>>>|>>>>>/i", 2], ["/git\\s+add/i", 1], ["/git\\s+commit/i", 1], ["/git\\s+push/i", 1], ["/pull/i", 1], ["/merge/i", 1]] }
+        {
+          "id": "c1",
+          "label": "Scenario 1 — User Registration Flow",
+          "prompt": "Design the flow for a user registering on a site. Cover: (1) front-end fields, client-side validation, and how the form submits; (2) API endpoint, HTTP method, request body; (3) what the Express handler must check before saving; (4) the database table and constraints; (5) the status codes and body shape returned on success and failure. Code snippets or a numbered flow are both acceptable — be specific.",
+          "rows": 14,
+          "marks": 10,
+          "patterns": [
+            [
+              "/post/i",
+              1
+            ],
+            [
+              "/email/i",
+              1
+            ],
+            [
+              "/password/i",
+              1
+            ],
+            [
+              "/400/i",
+              1
+            ],
+            [
+              "/(201|409)/i",
+              1
+            ],
+            [
+              "/hash|bcrypt/i",
+              2
+            ],
+            [
+              "/unique/i",
+              1
+            ],
+            [
+              "/express|app\\./i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "Scenario 2 — Resolving a Git Conflict",
+          "prompt": "You are on branch feature/login and you run git pull origin main. Git reports a merge conflict in server.js. List the steps you take to resolve it (in order), explain what the markers <<<<<<<, =======, >>>>>>> mean, and finish with the commands to commit and push the resolution.",
+          "rows": 12,
+          "marks": 10,
+          "patterns": [
+            [
+              "/<<<<<<<|<<<<<|<<<<</i",
+              2
+            ],
+            [
+              "/======/i",
+              1
+            ],
+            [
+              "/>>>>>>>|>>>>>>|>>>>>/i",
+              2
+            ],
+            [
+              "/git\\s+add/i",
+              1
+            ],
+            [
+              "/git\\s+commit/i",
+              1
+            ],
+            [
+              "/git\\s+push/i",
+              1
+            ],
+            [
+              "/pull/i",
+              1
+            ],
+            [
+              "/merge/i",
+              1
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "D", "type": "scenario", "title": "Section D — Coding / Practical", "marksLine": "20 marks · 10 marks each",
+      "id": "D",
+      "type": "scenario",
+      "title": "Section D — Coding / Practical",
+      "marksLine": "20 marks · 10 marks each",
       "instructions": "Write working code for both tasks.",
       "parts": [
-        { "id": "d1", "label": "Express + PostgreSQL Route", "prompt": "Write an Express route GET /api/posts/:id that reads a post from PostgreSQL using the pg library (assume pool is already set up). Return 404 if no post exists, 200 with the post object on success, and 500 on any database error.", "rows": 14, "marks": 10, "patterns": [["/app\\.get/i", 1], ["/pool\\.query|client\\.query/i", 2], ["/\\$1|\\?/", 1], ["/404/i", 1], ["/200/i", 1], ["/500/i", 1], ["/try|catch/i", 2], ["/rows/i", 1]] },
-        { "id": "d2", "label": "Front-end Integration", "prompt": "Write client-side JavaScript that fetches /api/posts/1 on page load. If 404, display 'Post not found'. If 200, display the title and body inside <div id=\"post\"></div>. If the fetch itself fails (network), display 'Unable to load'.", "rows": 14, "marks": 10, "patterns": [["/fetch\\(/i", 1], ["/\\/api\\/posts\\/1/i", 1], ["/404/i", 1], ["/Post not found/i", 1], ["/200|res\\.ok/i", 1], ["/Unable to load/i", 1], ["/catch/i", 2], ["/getElementById|querySelector/i", 2]] }
+        {
+          "id": "d1",
+          "label": "Express + PostgreSQL Route",
+          "prompt": "Write an Express route GET /api/posts/:id that reads a post from PostgreSQL using the pg library (assume pool is already set up). Return 404 if no post exists, 200 with the post object on success, and 500 on any database error.",
+          "rows": 14,
+          "marks": 10,
+          "patterns": [
+            [
+              "/app\\.get/i",
+              1
+            ],
+            [
+              "/pool\\.query|client\\.query/i",
+              2
+            ],
+            [
+              "/\\$1|\\?/",
+              1
+            ],
+            [
+              "/404/i",
+              1
+            ],
+            [
+              "/200/i",
+              1
+            ],
+            [
+              "/500/i",
+              1
+            ],
+            [
+              "/try|catch/i",
+              2
+            ],
+            [
+              "/rows/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "d2",
+          "label": "Front-end Integration",
+          "prompt": "Write client-side JavaScript that fetches /api/posts/1 on page load. If 404, display 'Post not found'. If 200, display the title and body inside <div id=\"post\"></div>. If the fetch itself fails (network), display 'Unable to load'.",
+          "rows": 14,
+          "marks": 10,
+          "patterns": [
+            [
+              "/fetch\\(/i",
+              1
+            ],
+            [
+              "/\\/api\\/posts\\/1/i",
+              1
+            ],
+            [
+              "/404/i",
+              1
+            ],
+            [
+              "/Post not found/i",
+              1
+            ],
+            [
+              "/200|res\\.ok/i",
+              1
+            ],
+            [
+              "/Unable to load/i",
+              1
+            ],
+            [
+              "/catch/i",
+              2
+            ],
+            [
+              "/getElementById|querySelector/i",
+              2
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "E1", "type": "choice-essay", "title": "Section E1 — Long Answer (Pair 1: choose one)", "marksLine": "10 marks",
+      "id": "E1",
+      "type": "choice-essay",
+      "title": "Section E1 — Long Answer (Pair 1: choose one)",
+      "marksLine": "10 marks",
       "instructions": "Select one option and write a detailed response.",
       "options": [
-        { "id": "option1a", "title": "Option 1 — The Full-Stack Journey of a Login", "text": "Describe the complete end-to-end flow of a user logging in: browser → API → Express → PostgreSQL → response → token → dashboard. Include where hashing, validation, and status codes fit.", "marks": 10 },
-        { "id": "option1b", "title": "Option 1 — Frontend vs Backend Responsibilities", "text": "Discuss the division of responsibility between client and server in a modern full-stack app: what belongs on the client, what must stay on the server, and why (security, performance, UX). Give three concrete examples.", "marks": 10 }
+        {
+          "id": "option1a",
+          "title": "Option 1 — The Full-Stack Journey of a Login",
+          "text": "Describe the complete end-to-end flow of a user logging in: browser → API → Express → PostgreSQL → response → token → dashboard. Include where hashing, validation, and status codes fit.",
+          "marks": 10
+        },
+        {
+          "id": "option1b",
+          "title": "Option 1 — Frontend vs Backend Responsibilities",
+          "text": "Discuss the division of responsibility between client and server in a modern full-stack app: what belongs on the client, what must stay on the server, and why (security, performance, UX). Give three concrete examples.",
+          "marks": 10
+        }
       ]
     },
     {
-      "id": "E2", "type": "choice-essay", "title": "Section E2 — Long Answer (Pair 2: choose one)", "marksLine": "10 marks",
+      "id": "E2",
+      "type": "choice-essay",
+      "title": "Section E2 — Long Answer (Pair 2: choose one)",
+      "marksLine": "10 marks",
       "instructions": "Select one option and write a detailed response.",
       "options": [
-        { "id": "option2a", "title": "Option 2 — Security Best Practices", "text": "Discuss three essential security practices for a Node.js + PostgreSQL app: password hashing (bcrypt), input validation / parameterized queries (SQL injection prevention), and HTTPS + environment secrets. For each, explain the attack it prevents.", "marks": 10 },
-        { "id": "option2b", "title": "Option 2 — Git Workflows for Teams", "text": "Compare GitHub Flow and Git Flow as branching strategies. Which would you recommend for a small startup team, and why? Include a short description of the branches and merge rules in each.", "marks": 10 }
+        {
+          "id": "option2a",
+          "title": "Option 2 — Security Best Practices",
+          "text": "Discuss three essential security practices for a Node.js + PostgreSQL app: password hashing (bcrypt), input validation / parameterized queries (SQL injection prevention), and HTTPS + environment secrets. For each, explain the attack it prevents.",
+          "marks": 10
+        },
+        {
+          "id": "option2b",
+          "title": "Option 2 — Git Workflows for Teams",
+          "text": "Compare GitHub Flow and Git Flow as branching strategies. Which would you recommend for a small startup team, and why? Include a short description of the branches and merge rules in each.",
+          "marks": 10
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

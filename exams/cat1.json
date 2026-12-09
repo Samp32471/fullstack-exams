@@ -4,42 +4,199 @@
   "subtitle": "HTML, CSS, JavaScript · 40 minutes · 40 marks",
   "durationMinutes": 40,
   "totalMarks": 40,
-  "instructions": ["Answer all questions. Where code is requested, write clear, working code."],
+  "instructions": [
+    "Answer all questions. Where code is requested, write clear, working code."
+  ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "10 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "10 marks · 2 marks each",
       "instructions": "Select the single best answer for each question.",
       "questions": [
-        { "id": "a1", "question": "Which HTML element best represents a self-contained article, blog post, or news story?", "options": ["<section>", "<article>", "<div>", "<aside>"], "answer": "B", "marks": 2 },
-        { "id": "a2", "question": "Which of the following CSS selectors has the highest specificity?", "options": ["div.notice", "#main", "p", "*"], "answer": "B", "marks": 2 },
-        { "id": "a3", "question": "What does this code print?  console.log(0 == '0', 0 === '0');", "options": ["true true", "true false", "false true", "false false"], "answer": "B", "marks": 2 },
-        { "id": "a4", "question": "Which array method adds an element to the end of an array?", "options": ["push()", "pop()", "shift()", "unshift()"], "answer": "A", "marks": 2 },
-        { "id": "a5", "question": "In the CSS box model, which layer is innermost?", "options": ["border", "padding", "content", "margin"], "answer": "C", "marks": 2 }
+        {
+          "id": "a1",
+          "question": "Which HTML element best represents a self-contained article, blog post, or news story?",
+          "options": [
+            "<section>",
+            "<article>",
+            "<div>",
+            "<aside>"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a2",
+          "question": "Which of the following CSS selectors has the highest specificity?",
+          "options": [
+            "div.notice",
+            "#main",
+            "p",
+            "*"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a3",
+          "question": "What does this code print?  console.log(0 == '0', 0 === '0');",
+          "options": [
+            "true true",
+            "true false",
+            "false true",
+            "false false"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "a4",
+          "question": "Which array method adds an element to the end of an array?",
+          "options": [
+            "push()",
+            "pop()",
+            "shift()",
+            "unshift()"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "a5",
+          "question": "In the CSS box model, which layer is innermost?",
+          "options": [
+            "border",
+            "padding",
+            "content",
+            "margin"
+          ],
+          "answer": "C",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "10 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "10 marks · 5 marks each",
       "instructions": "Answer each question in 2–4 sentences.",
       "questions": [
-        { "id": "b1", "question": "Explain the difference between an id and a class in HTML/CSS. Give one situation where you would use each.", "rows": 4, "marks": 5, "keywords": ["id", "class", "unique", "reuse", "selector"], "minKeywords": 2 },
-        { "id": "b2", "question": "What is event delegation in JavaScript, and why is it useful?", "rows": 4, "marks": 5, "keywords": ["delegation", "parent", "bubbl", "listener"], "minKeywords": 2 }
+        {
+          "id": "b1",
+          "question": "Explain the difference between an id and a class in HTML/CSS. Give one situation where you would use each.",
+          "rows": 4,
+          "marks": 5,
+          "keywords": [
+            "id",
+            "class",
+            "unique",
+            "reuse",
+            "selector"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "b2",
+          "question": "What is event delegation in JavaScript, and why is it useful?",
+          "rows": 4,
+          "marks": 5,
+          "keywords": [
+            "delegation",
+            "parent",
+            "bubbl",
+            "listener"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Application", "marksLine": "10 marks",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application",
+      "marksLine": "10 marks",
       "instructions": "Write the code in each box below.",
       "scenario": "You are building a product page. When the user clicks the 'Add to Cart' button, a counter above the button should increment (starting from 0). The counter should turn green when it goes above 5.",
       "parts": [
-        { "id": "c1", "label": "HTML for the counter and button", "rows": 5, "marks": 3, "patterns": [["/(counter|count)/i", 1], ["/<button/i", 1], ["/(id|class)=/i", 1]] },
-        { "id": "c2", "label": "CSS to style the button and the green state (count > 5)", "rows": 6, "marks": 4, "patterns": [["/(button|\\.btn)/i", 1], ["/green/i", 2], ["/(color|background)/i", 1]] },
-        { "id": "c3", "label": "JavaScript to handle the click and update the counter", "rows": 8, "marks": 3, "patterns": [["/addEventListener|onclick/i", 1], ["/click/i", 1], ["/(getElementById|querySelector)/i", 1]] }
+        {
+          "id": "c1",
+          "label": "HTML for the counter and button",
+          "rows": 5,
+          "marks": 3,
+          "patterns": [
+            [
+              "/(counter|count)/i",
+              1
+            ],
+            [
+              "/<button/i",
+              1
+            ],
+            [
+              "/(id|class)=/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "label": "CSS to style the button and the green state (count > 5)",
+          "rows": 6,
+          "marks": 4,
+          "patterns": [
+            [
+              "/(button|\\.btn)/i",
+              1
+            ],
+            [
+              "/green/i",
+              2
+            ],
+            [
+              "/(color|background)/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "JavaScript to handle the click and update the counter",
+          "rows": 8,
+          "marks": 3,
+          "patterns": [
+            [
+              "/addEventListener|onclick/i",
+              1
+            ],
+            [
+              "/click/i",
+              1
+            ],
+            [
+              "/(getElementById|querySelector)/i",
+              1
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "D", "type": "essay", "title": "Section D — Long Answer", "marksLine": "10 marks",
+      "id": "D",
+      "type": "essay",
+      "title": "Section D — Long Answer",
+      "marksLine": "10 marks",
       "prompts": [
-        { "id": "d1", "prompt": "Explain responsive web design. In your answer: describe what media queries are and show a code example; compare Flexbox and CSS Grid and when you would use each; and explain the 'mobile-first' approach and why it is recommended.", "rows": 14, "marks": 10 }
+        {
+          "id": "d1",
+          "prompt": "Explain responsive web design. In your answer: describe what media queries are and show a code example; compare Flexbox and CSS Grid and when you would use each; and explain the 'mobile-first' approach and why it is recommended.",
+          "rows": 14,
+          "marks": 10
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

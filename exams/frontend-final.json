@@ -11,54 +11,436 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "fa1", "question": "Where in the HTML document should a <link rel=\"stylesheet\"> to an external stylesheet typically be placed, and why?", "options": ["In the <body>, for fastest render", "In the <head>, so the styles are applied before content renders", "At the very bottom, after scripts", "Anywhere — it has no effect"], "answer": "B", "marks": 2 },
-        { "id": "fa2", "question": "What does position: sticky do?", "options": ["Behaves like static until the element scrolls past a threshold, then behaves like fixed", "Always sticks to the top of the viewport", "Removes the element from the flow entirely", "Same as absolute"], "answer": "A", "marks": 2 },
-        { "id": "fa3", "question": "What is the difference between display: none and visibility: hidden?", "options": ["They are identical", "display: none removes the element from layout; visibility: hidden hides it but keeps its space", "visibility: hidden removes the element from layout; display: none keeps its space", "Only visibility: hidden works on all browsers"], "answer": "B", "marks": 2 },
-        { "id": "fa4", "question": "What is the difference between rem and em units?", "options": ["rem is relative to the root font-size; em is relative to the parent element's font-size", "rem is absolute; em is relative", "They are identical", "em is relative to the root; rem is relative to the parent"], "answer": "A", "marks": 2 },
-        { "id": "fa5", "question": "What does the selector li:nth-child(odd) select?", "options": ["The first li", "Every odd-numbered li (1st, 3rd, 5th, …)", "Only li elements with the 'odd' class", "The last li"], "answer": "B", "marks": 2 },
-        { "id": "fa6", "question": "What is the difference between <script async> and <script defer>?", "options": ["They are identical", "async downloads in parallel and runs immediately when ready (may execute out of order); defer downloads in parallel but runs after HTML parsing, in order", "defer downloads first, async downloads after", "Neither works with external scripts"], "answer": "B", "marks": 2 },
-        { "id": "fa7", "question": "What does addEventListener('click', handler, { once: true }) do?", "options": ["Runs the handler only once, then removes it", "Runs the handler only for the first element in a NodeList", "Runs the handler in the capture phase", "Ignores repeat clicks from the same mouse button"], "answer": "A", "marks": 2 },
-        { "id": "fa8", "question": "What does Array.from('hello') return?", "options": ["['hello']", "['h', 'e', 'l', 'l', 'o']", "An error", "'hello'"], "answer": "B", "marks": 2 },
-        { "id": "fa9", "question": "What is the difference between Promise.all and Promise.allSettled?", "options": ["They are identical", "Promise.all rejects as soon as any promise rejects; Promise.allSettled always resolves with an array of results, whether fulfilled or rejected", "Promise.allSettled runs promises in series", "Promise.all runs promises in series"], "answer": "B", "marks": 2 },
-        { "id": "fa10", "question": "Why is JSON.stringify used before saving an object to localStorage?", "options": ["localStorage is slower for objects", "localStorage only stores strings — JSON.stringify serializes the object into a string", "localStorage requires compression", "Objects are automatically serialized — JSON.stringify is unnecessary"], "answer": "B", "marks": 2 }
+        {
+          "id": "fa1",
+          "question": "Where in the HTML document should a <link rel=\"stylesheet\"> to an external stylesheet typically be placed, and why?",
+          "options": [
+            "In the <body>, for fastest render",
+            "In the <head>, so the styles are applied before content renders",
+            "At the very bottom, after scripts",
+            "Anywhere — it has no effect"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa2",
+          "question": "What does position: sticky do?",
+          "options": [
+            "Behaves like static until the element scrolls past a threshold, then behaves like fixed",
+            "Always sticks to the top of the viewport",
+            "Removes the element from the flow entirely",
+            "Same as absolute"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa3",
+          "question": "What is the difference between display: none and visibility: hidden?",
+          "options": [
+            "They are identical",
+            "display: none removes the element from layout; visibility: hidden hides it but keeps its space",
+            "visibility: hidden removes the element from layout; display: none keeps its space",
+            "Only visibility: hidden works on all browsers"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa4",
+          "question": "What is the difference between rem and em units?",
+          "options": [
+            "rem is relative to the root font-size; em is relative to the parent element's font-size",
+            "rem is absolute; em is relative",
+            "They are identical",
+            "em is relative to the root; rem is relative to the parent"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa5",
+          "question": "What does the selector li:nth-child(odd) select?",
+          "options": [
+            "The first li",
+            "Every odd-numbered li (1st, 3rd, 5th, …)",
+            "Only li elements with the 'odd' class",
+            "The last li"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa6",
+          "question": "What is the difference between <script async> and <script defer>?",
+          "options": [
+            "They are identical",
+            "async downloads in parallel and runs immediately when ready (may execute out of order); defer downloads in parallel but runs after HTML parsing, in order",
+            "defer downloads first, async downloads after",
+            "Neither works with external scripts"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa7",
+          "question": "What does addEventListener('click', handler, { once: true }) do?",
+          "options": [
+            "Runs the handler only once, then removes it",
+            "Runs the handler only for the first element in a NodeList",
+            "Runs the handler in the capture phase",
+            "Ignores repeat clicks from the same mouse button"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa8",
+          "question": "What does Array.from('hello') return?",
+          "options": [
+            "['hello']",
+            "['h', 'e', 'l', 'l', 'o']",
+            "An error",
+            "'hello'"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa9",
+          "question": "What is the difference between Promise.all and Promise.allSettled?",
+          "options": [
+            "They are identical",
+            "Promise.all rejects as soon as any promise rejects; Promise.allSettled always resolves with an array of results, whether fulfilled or rejected",
+            "Promise.allSettled runs promises in series",
+            "Promise.all runs promises in series"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa10",
+          "question": "Why is JSON.stringify used before saving an object to localStorage?",
+          "options": [
+            "localStorage is slower for objects",
+            "localStorage only stores strings — JSON.stringify serializes the object into a string",
+            "localStorage requires compression",
+            "Objects are automatically serialized — JSON.stringify is unnecessary"
+          ],
+          "answer": "B",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "instructions": "Answer each question in 3–5 sentences. Code snippets are encouraged where useful.",
       "questions": [
-        { "id": "fb1", "question": "Explain the five CSS position values (static, relative, absolute, fixed, sticky). Give one realistic use case for each.", "rows": 8, "marks": 5, "keywords": ["static", "relative", "absolute", "fixed", "sticky"], "minKeywords": 3 },
-        { "id": "fb2", "question": "Compare <script async> and <script defer>. In what scenario would you choose each, and how does each affect the load order of scripts?", "rows": 6, "marks": 5, "keywords": ["async", "defer", "parse", "order"], "minKeywords": 2 },
-        { "id": "fb3", "question": "Explain HTML5 input types and validation attributes. Give examples using type=\"email\", required, minlength, and pattern, and describe how the browser validates them.", "rows": 8, "marks": 5, "keywords": ["email", "required", "minlength", "pattern", "validat"], "minKeywords": 2 },
-        { "id": "fb4", "question": "Compare CSS transitions and CSS animations. When would you use each, and how do their syntaxes differ? Give a short code example of each.", "rows": 8, "marks": 5, "keywords": ["transition", "animation", "keyframes", "hover"], "minKeywords": 2 }
+        {
+          "id": "fb1",
+          "question": "Explain the five CSS position values (static, relative, absolute, fixed, sticky). Give one realistic use case for each.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "static",
+            "relative",
+            "absolute",
+            "fixed",
+            "sticky"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "fb2",
+          "question": "Compare <script async> and <script defer>. In what scenario would you choose each, and how does each affect the load order of scripts?",
+          "rows": 6,
+          "marks": 5,
+          "keywords": [
+            "async",
+            "defer",
+            "parse",
+            "order"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "fb3",
+          "question": "Explain HTML5 input types and validation attributes. Give examples using type=\"email\", required, minlength, and pattern, and describe how the browser validates them.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "email",
+            "required",
+            "minlength",
+            "pattern",
+            "validat"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "fb4",
+          "question": "Compare CSS transitions and CSS animations. When would you use each, and how do their syntaxes differ? Give a short code example of each.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "transition",
+            "animation",
+            "keyframes",
+            "hover"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Application Scenarios", "marksLine": "30 marks · 10 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application Scenarios",
+      "marksLine": "30 marks · 10 marks each",
       "instructions": "Answer all three scenarios. Write clean, working code.",
       "parts": [
-        { "id": "fc1", "label": "Scenario 1 — Product Detail Page (HTML + CSS)", "prompt": "Build the HTML and CSS for a product detail page. Requirements: (1) semantic structure — a <main> containing a <section> with the product image, and an <article> with the product title, price, description, and an 'Add to Cart' button; (2) two-column layout on desktop (image left, details right), single column below 700px; (3) a subtle hover on the button; (4) the price is visibly larger than the description. Show the HTML and CSS.", "rows": 20, "marks": 10, "patterns": [["/<main/i", 1], ["/<article/i", 1], ["/<section/i", 1], ["/<button/i", 1], ["/@media/i", 1], ["/700px/i", 1], ["/:hover/i", 2], ["/(display\\s*:\\s*flex|display\\s*:\\s*grid)/i", 2]] },
-        { "id": "fc2", "label": "Scenario 2 — Contact Form with Native Validation (HTML + JS)", "prompt": "Build a contact form with name, email, and message fields. Use HTML5 attributes: name is required and minlength=\"2\"; email is type=\"email\" and required; message is required and minlength=\"10\". In JavaScript, on submit: prevent the default submission; check form.checkValidity(); if invalid, display the browser's default validation (do nothing extra) and return; if valid, show a 'Message sent!' success paragraph and reset the form. Show the HTML and the JavaScript.", "rows": 18, "marks": 10, "patterns": [["/type=[\"']email[\"']/i", 1], ["/required/i", 1], ["/minlength/i", 1], ["/addEventListener\\s*\\(\\s*[\"']submit/i", 1], ["/preventDefault/i", 2], ["/checkValidity/i", 2], ["/reset\\(\\)/i", 1], ["/Message sent/i", 1]] },
-        { "id": "fc3", "label": "Scenario 3 — Fetch with Pagination (JavaScript)", "prompt": "Write async JavaScript that fetches https://jsonplaceholder.typicode.com/users and displays 5 users per page in <div id=\"app\"></div> with 'Prev' and 'Next' buttons. Each user is shown as a list item containing name and email. Disable 'Prev' on page 1 and 'Next' on the last page. While loading, display 'Loading…' inside #app. Show the JavaScript.", "rows": 22, "marks": 10, "patterns": [["/fetch\\(/i", 1], ["/jsonplaceholder/i", 1], ["/Loading/i", 1], ["/page/i", 1], ["/slice|splice/i", 2], ["/(prev|previous)/i", 1], ["/next/i", 1], ["/disabled/i", 2]] }
+        {
+          "id": "fc1",
+          "label": "Scenario 1 — Product Detail Page (HTML + CSS)",
+          "prompt": "Build the HTML and CSS for a product detail page. Requirements: (1) semantic structure — a <main> containing a <section> with the product image, and an <article> with the product title, price, description, and an 'Add to Cart' button; (2) two-column layout on desktop (image left, details right), single column below 700px; (3) a subtle hover on the button; (4) the price is visibly larger than the description. Show the HTML and CSS.",
+          "rows": 20,
+          "marks": 10,
+          "patterns": [
+            [
+              "/<main/i",
+              1
+            ],
+            [
+              "/<article/i",
+              1
+            ],
+            [
+              "/<section/i",
+              1
+            ],
+            [
+              "/<button/i",
+              1
+            ],
+            [
+              "/@media/i",
+              1
+            ],
+            [
+              "/700px/i",
+              1
+            ],
+            [
+              "/:hover/i",
+              2
+            ],
+            [
+              "/(display\\s*:\\s*flex|display\\s*:\\s*grid)/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "fc2",
+          "label": "Scenario 2 — Contact Form with Native Validation (HTML + JS)",
+          "prompt": "Build a contact form with name, email, and message fields. Use HTML5 attributes: name is required and minlength=\"2\"; email is type=\"email\" and required; message is required and minlength=\"10\". In JavaScript, on submit: prevent the default submission; check form.checkValidity(); if invalid, display the browser's default validation (do nothing extra) and return; if valid, show a 'Message sent!' success paragraph and reset the form. Show the HTML and the JavaScript.",
+          "rows": 18,
+          "marks": 10,
+          "patterns": [
+            [
+              "/type=[\"']email[\"']/i",
+              1
+            ],
+            [
+              "/required/i",
+              1
+            ],
+            [
+              "/minlength/i",
+              1
+            ],
+            [
+              "/addEventListener\\s*\\(\\s*[\"']submit/i",
+              1
+            ],
+            [
+              "/preventDefault/i",
+              2
+            ],
+            [
+              "/checkValidity/i",
+              2
+            ],
+            [
+              "/reset\\(\\)/i",
+              1
+            ],
+            [
+              "/Message sent/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "fc3",
+          "label": "Scenario 3 — Fetch with Pagination (JavaScript)",
+          "prompt": "Write async JavaScript that fetches https://jsonplaceholder.typicode.com/users and displays 5 users per page in <div id=\"app\"></div> with 'Prev' and 'Next' buttons. Each user is shown as a list item containing name and email. Disable 'Prev' on page 1 and 'Next' on the last page. While loading, display 'Loading…' inside #app. Show the JavaScript.",
+          "rows": 22,
+          "marks": 10,
+          "patterns": [
+            [
+              "/fetch\\(/i",
+              1
+            ],
+            [
+              "/jsonplaceholder/i",
+              1
+            ],
+            [
+              "/Loading/i",
+              1
+            ],
+            [
+              "/page/i",
+              1
+            ],
+            [
+              "/slice|splice/i",
+              2
+            ],
+            [
+              "/(prev|previous)/i",
+              1
+            ],
+            [
+              "/next/i",
+              1
+            ],
+            [
+              "/disabled/i",
+              2
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "D", "type": "scenario", "title": "Section D — Practical Coding (2 tasks)", "marksLine": "20 marks · 10 marks each",
+      "id": "D",
+      "type": "scenario",
+      "title": "Section D — Practical Coding (2 tasks)",
+      "marksLine": "20 marks · 10 marks each",
       "instructions": "Write working code for both tasks.",
       "parts": [
-        { "id": "fd1", "label": "Task 1 — Sticky shrink-on-scroll header", "prompt": "Given a <header id=\"topbar\"> element, write CSS and JavaScript so that: (1) the header is sticky at the top of the page; (2) after scrolling past 100px, a class 'shrunk' is added to the header — which reduces its padding and font-size; (3) scrolling back to the top removes the class. Add a smooth transition between the two states. Show the CSS and the JavaScript.", "rows": 16, "marks": 10, "patterns": [["/position\\s*:\\s*sticky/i", 2], ["/top\\s*:\\s*0/i", 1], ["/addEventListener\\s*\\(\\s*[\"']scroll/i", 1], ["/scrollY|pageYOffset/i", 2], ["/100/i", 1], ["/classList\\.(add|toggle|remove)/i", 1], ["/transition/i", 1], ["/shrunk/i", 1]] },
-        { "id": "fd2", "label": "Task 2 — Lazy-loaded images with IntersectionObserver", "prompt": "Write JavaScript that lazily loads images. Given several <img data-src=\"real-image.jpg\" alt=\"…\"> elements without a src attribute, use IntersectionObserver to set src = data-src when an image enters the viewport. Once loaded, unobserve the image. Include a fallback: if IntersectionObserver is not supported, load all images immediately. Show the JavaScript.", "rows": 18, "marks": 10, "patterns": [["/IntersectionObserver/i", 2], ["/data-src|dataset\\.src/i", 2], ["/\\.observe/i", 1], ["/\\.unobserve/i", 1], ["/isIntersecting|intersectionRatio/i", 1], ["/typeof\\s+IntersectionObserver|!('IntersectionObserver'/i", 2], ["/querySelectorAll/i", 1]] }
+        {
+          "id": "fd1",
+          "label": "Task 1 — Sticky shrink-on-scroll header",
+          "prompt": "Given a <header id=\"topbar\"> element, write CSS and JavaScript so that: (1) the header is sticky at the top of the page; (2) after scrolling past 100px, a class 'shrunk' is added to the header — which reduces its padding and font-size; (3) scrolling back to the top removes the class. Add a smooth transition between the two states. Show the CSS and the JavaScript.",
+          "rows": 16,
+          "marks": 10,
+          "patterns": [
+            [
+              "/position\\s*:\\s*sticky/i",
+              2
+            ],
+            [
+              "/top\\s*:\\s*0/i",
+              1
+            ],
+            [
+              "/addEventListener\\s*\\(\\s*[\"']scroll/i",
+              1
+            ],
+            [
+              "/scrollY|pageYOffset/i",
+              2
+            ],
+            [
+              "/100/i",
+              1
+            ],
+            [
+              "/classList\\.(add|toggle|remove)/i",
+              1
+            ],
+            [
+              "/transition/i",
+              1
+            ],
+            [
+              "/shrunk/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "fd2",
+          "label": "Task 2 — Lazy-loaded images with IntersectionObserver",
+          "prompt": "Write JavaScript that lazily loads images. Given several <img data-src=\"real-image.jpg\" alt=\"…\"> elements without a src attribute, use IntersectionObserver to set src = data-src when an image enters the viewport. Once loaded, unobserve the image. Include a fallback: if IntersectionObserver is not supported, load all images immediately. Show the JavaScript.",
+          "rows": 18,
+          "marks": 10,
+          "patterns": [
+            [
+              "/IntersectionObserver/i",
+              2
+            ],
+            [
+              "/data-src|dataset\\.src/i",
+              2
+            ],
+            [
+              "/\\.observe/i",
+              1
+            ],
+            [
+              "/\\.unobserve/i",
+              1
+            ],
+            [
+              "/isIntersecting|intersectionRatio/i",
+              1
+            ],
+            [
+              "/typeof\\s+IntersectionObserver|!('IntersectionObserver'/i",
+              2
+            ],
+            [
+              "/querySelectorAll/i",
+              1
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "E", "type": "choice-essay", "title": "Section E — Long Answer (choose one)", "marksLine": "10 marks",
+      "id": "E",
+      "type": "choice-essay",
+      "title": "Section E — Long Answer (choose one)",
+      "marksLine": "10 marks",
       "instructions": "Select one option and write a detailed response. Use examples where relevant.",
       "options": [
-        { "id": "option1", "title": "Option 1 — CSS Architecture for Maintainability", "text": "Discuss strategies for keeping CSS maintainable as a project grows: BEM naming, utility classes, CSS custom properties (variables), and separation of concerns. Explain a problem each strategy solves, and give a short code example illustrating BEM versus a naive approach.", "marks": 10 },
-        { "id": "option2", "title": "Option 2 — Web Accessibility in Practice", "text": "Explain the four WCAG principles (perceivable, operable, understandable, robust). Illustrate each with one concrete practice — e.g. alt text, keyboard navigation, form labels, ARIA roles. Give one example of code that fails an accessibility check and how to fix it.", "marks": 10 }
+        {
+          "id": "option1",
+          "title": "Option 1 — CSS Architecture for Maintainability",
+          "text": "Discuss strategies for keeping CSS maintainable as a project grows: BEM naming, utility classes, CSS custom properties (variables), and separation of concerns. Explain a problem each strategy solves, and give a short code example illustrating BEM versus a naive approach.",
+          "marks": 10
+        },
+        {
+          "id": "option2",
+          "title": "Option 2 — Web Accessibility in Practice",
+          "text": "Explain the four WCAG principles (perceivable, operable, understandable, robust). Illustrate each with one concrete practice — e.g. alt text, keyboard navigation, form labels, ARIA roles. Give one example of code that fails an accessibility check and how to fix it.",
+          "marks": 10
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }

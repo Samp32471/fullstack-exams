@@ -11,50 +11,432 @@
   ],
   "sections": [
     {
-      "id": "A", "type": "mcq", "title": "Section A — Multiple Choice", "marksLine": "20 marks · 2 marks each",
+      "id": "A",
+      "type": "mcq",
+      "title": "Section A — Multiple Choice",
+      "marksLine": "20 marks · 2 marks each",
       "questions": [
-        { "id": "fa1", "question": "Where should an external stylesheet link be placed?", "options": ["In the body", "In the head", "At the bottom", "Anywhere"], "answer": "B", "marks": 2 },
-        { "id": "fa2", "question": "What does position: sticky do?", "options": ["Static until scroll threshold, then fixed", "Always fixed", "Same as absolute", "Same as static"], "answer": "A", "marks": 2 },
-        { "id": "fa3", "question": "Difference between display:none and visibility:hidden?", "options": ["Identical", "display:none removes from layout; visibility:hidden keeps space", "visibility:hidden removes from layout", "Only visibility:hidden works"], "answer": "B", "marks": 2 },
-        { "id": "fa4", "question": "Difference between rem and em?", "options": ["rem relative to root; em relative to parent", "rem absolute; em relative", "Identical", "em relative to root"], "answer": "A", "marks": 2 },
-        { "id": "fa5", "question": "What does li:nth-child(odd) select?", "options": ["First li", "Every odd-numbered li", "Items with class odd", "Last li"], "answer": "B", "marks": 2 },
-        { "id": "fa6", "question": "Difference between async and defer?", "options": ["Identical", "async runs immediately when ready (out of order); defer runs after parsing, in order", "defer downloads first", "Neither works with external scripts"], "answer": "B", "marks": 2 },
-        { "id": "fa7", "question": "What does addEventListener with { once: true } do?", "options": ["Runs once then removes", "Runs for first element only", "Runs in capture phase", "Ignores repeat clicks"], "answer": "A", "marks": 2 },
-        { "id": "fa8", "question": "What does Array.from('hello') return?", "options": ["['hello']", "['h','e','l','l','o']", "Error", "'hello'"], "answer": "B", "marks": 2 },
-        { "id": "fa9", "question": "Promise.all vs Promise.allSettled?", "options": ["Identical", "all rejects on any; allSettled always resolves with results array", "allSettled runs in series", "all runs in series"], "answer": "B", "marks": 2 },
-        { "id": "fa10", "question": "Why JSON.stringify before localStorage?", "options": ["localStorage is slower for objects", "localStorage only stores strings", "Needs compression", "Objects auto-serialize"], "answer": "B", "marks": 2 }
+        {
+          "id": "fa1",
+          "question": "Where should an external stylesheet link be placed?",
+          "options": [
+            "In the body",
+            "In the head",
+            "At the bottom",
+            "Anywhere"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa2",
+          "question": "What does position: sticky do?",
+          "options": [
+            "Static until scroll threshold, then fixed",
+            "Always fixed",
+            "Same as absolute",
+            "Same as static"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa3",
+          "question": "Difference between display:none and visibility:hidden?",
+          "options": [
+            "Identical",
+            "display:none removes from layout; visibility:hidden keeps space",
+            "visibility:hidden removes from layout",
+            "Only visibility:hidden works"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa4",
+          "question": "Difference between rem and em?",
+          "options": [
+            "rem relative to root; em relative to parent",
+            "rem absolute; em relative",
+            "Identical",
+            "em relative to root"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa5",
+          "question": "What does li:nth-child(odd) select?",
+          "options": [
+            "First li",
+            "Every odd-numbered li",
+            "Items with class odd",
+            "Last li"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa6",
+          "question": "Difference between async and defer?",
+          "options": [
+            "Identical",
+            "async runs immediately when ready (out of order); defer runs after parsing, in order",
+            "defer downloads first",
+            "Neither works with external scripts"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa7",
+          "question": "What does addEventListener with { once: true } do?",
+          "options": [
+            "Runs once then removes",
+            "Runs for first element only",
+            "Runs in capture phase",
+            "Ignores repeat clicks"
+          ],
+          "answer": "A",
+          "marks": 2
+        },
+        {
+          "id": "fa8",
+          "question": "What does Array.from('hello') return?",
+          "options": [
+            "['hello']",
+            "['h','e','l','l','o']",
+            "Error",
+            "'hello'"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa9",
+          "question": "Promise.all vs Promise.allSettled?",
+          "options": [
+            "Identical",
+            "all rejects on any; allSettled always resolves with results array",
+            "allSettled runs in series",
+            "all runs in series"
+          ],
+          "answer": "B",
+          "marks": 2
+        },
+        {
+          "id": "fa10",
+          "question": "Why JSON.stringify before localStorage?",
+          "options": [
+            "localStorage is slower for objects",
+            "localStorage only stores strings",
+            "Needs compression",
+            "Objects auto-serialize"
+          ],
+          "answer": "B",
+          "marks": 2
+        }
       ]
     },
     {
-      "id": "B", "type": "short", "title": "Section B — Short Answer", "marksLine": "20 marks · 5 marks each",
+      "id": "B",
+      "type": "short",
+      "title": "Section B — Short Answer",
+      "marksLine": "20 marks · 5 marks each",
       "questions": [
-        { "id": "fb1", "question": "Explain the five CSS position values.", "rows": 8, "marks": 5, "keywords": ["static","relative","absolute","fixed","sticky"], "minKeywords": 3 },
-        { "id": "fb2", "question": "Compare async vs defer script loading.", "rows": 6, "marks": 5, "keywords": ["async","defer","parse","order"], "minKeywords": 2 },
-        { "id": "fb3", "question": "Explain HTML5 input types and validation attributes.", "rows": 8, "marks": 5, "keywords": ["email","required","minlength","pattern","validat"], "minKeywords": 2 },
-        { "id": "fb4", "question": "Compare CSS transitions and animations.", "rows": 8, "marks": 5, "keywords": ["transition","animation","keyframes","hover"], "minKeywords": 2 }
+        {
+          "id": "fb1",
+          "question": "Explain the five CSS position values.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "static",
+            "relative",
+            "absolute",
+            "fixed",
+            "sticky"
+          ],
+          "minKeywords": 3
+        },
+        {
+          "id": "fb2",
+          "question": "Compare async vs defer script loading.",
+          "rows": 6,
+          "marks": 5,
+          "keywords": [
+            "async",
+            "defer",
+            "parse",
+            "order"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "fb3",
+          "question": "Explain HTML5 input types and validation attributes.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "email",
+            "required",
+            "minlength",
+            "pattern",
+            "validat"
+          ],
+          "minKeywords": 2
+        },
+        {
+          "id": "fb4",
+          "question": "Compare CSS transitions and animations.",
+          "rows": 8,
+          "marks": 5,
+          "keywords": [
+            "transition",
+            "animation",
+            "keyframes",
+            "hover"
+          ],
+          "minKeywords": 2
+        }
       ]
     },
     {
-      "id": "C", "type": "scenario", "title": "Section C — Application Scenarios", "marksLine": "30 marks · 10 marks each",
+      "id": "C",
+      "type": "scenario",
+      "title": "Section C — Application Scenarios",
+      "marksLine": "30 marks · 10 marks each",
       "parts": [
-        { "id": "fc1", "label": "Scenario 1 — Product Detail Page", "prompt": "Build HTML + CSS for a product page with semantic structure, two-column layout on desktop, single column below 700px, hover on button, and price visibly larger than description.", "rows": 20, "marks": 10, "patterns": [["/<main/i",1],["/<article/i",1],["/<section/i",1],["/<button/i",1],["/@media/i",1],["/700px/i",1],["/:hover/i",2],["/(display\\s*:\\s*(flex|grid))/i",2]] },
-        { "id": "fc2", "label": "Scenario 2 — Contact Form with Native Validation", "prompt": "Contact form with HTML5 validation (required, minlength, type=email) and JS: preventDefault, checkValidity, show success on valid, reset form.", "rows": 18, "marks": 10, "patterns": [["/type=[\"']email[\"']/i",1],["/required/i",1],["/minlength/i",1],["/addEventListener\\s*\\(\\s*[\"']submit/i",1],["/preventDefault/i",2],["/checkValidity/i",2],["/reset\\(\\)/i",1],["/Message sent/i",1]] },
-        { "id": "fc3", "label": "Scenario 3 — Fetch with Pagination", "prompt": "Fetch JSONPlaceholder users, 5 per page, Prev/Next buttons, disable on first/last page, show Loading while fetching.", "rows": 22, "marks": 10, "patterns": [["/fetch\\(/i",1],["/jsonplaceholder/i",1],["/Loading/i",1],["/page/i",1],["/slice|splice/i",2],["/(prev|previous)/i",1],["/next/i",1],["/disabled/i",2]] }
+        {
+          "id": "fc1",
+          "label": "Scenario 1 — Product Detail Page",
+          "prompt": "Build HTML + CSS for a product page with semantic structure, two-column layout on desktop, single column below 700px, hover on button, and price visibly larger than description.",
+          "rows": 20,
+          "marks": 10,
+          "patterns": [
+            [
+              "/<main/i",
+              1
+            ],
+            [
+              "/<article/i",
+              1
+            ],
+            [
+              "/<section/i",
+              1
+            ],
+            [
+              "/<button/i",
+              1
+            ],
+            [
+              "/@media/i",
+              1
+            ],
+            [
+              "/700px/i",
+              1
+            ],
+            [
+              "/:hover/i",
+              2
+            ],
+            [
+              "/(display\\s*:\\s*(flex|grid))/i",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "fc2",
+          "label": "Scenario 2 — Contact Form with Native Validation",
+          "prompt": "Contact form with HTML5 validation (required, minlength, type=email) and JS: preventDefault, checkValidity, show success on valid, reset form.",
+          "rows": 18,
+          "marks": 10,
+          "patterns": [
+            [
+              "/type=[\"']email[\"']/i",
+              1
+            ],
+            [
+              "/required/i",
+              1
+            ],
+            [
+              "/minlength/i",
+              1
+            ],
+            [
+              "/addEventListener\\s*\\(\\s*[\"']submit/i",
+              1
+            ],
+            [
+              "/preventDefault/i",
+              2
+            ],
+            [
+              "/checkValidity/i",
+              2
+            ],
+            [
+              "/reset\\(\\)/i",
+              1
+            ],
+            [
+              "/Message sent/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "fc3",
+          "label": "Scenario 3 — Fetch with Pagination",
+          "prompt": "Fetch JSONPlaceholder users, 5 per page, Prev/Next buttons, disable on first/last page, show Loading while fetching.",
+          "rows": 22,
+          "marks": 10,
+          "patterns": [
+            [
+              "/fetch\\(/i",
+              1
+            ],
+            [
+              "/jsonplaceholder/i",
+              1
+            ],
+            [
+              "/Loading/i",
+              1
+            ],
+            [
+              "/page/i",
+              1
+            ],
+            [
+              "/slice|splice/i",
+              2
+            ],
+            [
+              "/(prev|previous)/i",
+              1
+            ],
+            [
+              "/next/i",
+              1
+            ],
+            [
+              "/disabled/i",
+              2
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "D", "type": "scenario", "title": "Section D — Practical Coding (2 tasks)", "marksLine": "20 marks · 10 marks each",
+      "id": "D",
+      "type": "scenario",
+      "title": "Section D — Practical Coding (2 tasks)",
+      "marksLine": "20 marks · 10 marks each",
       "parts": [
-        { "id": "fd1", "label": "Task 1 — Sticky shrink-on-scroll header", "prompt": "Write CSS+JS: header sticky top, add 'shrunk' class after scrolling 100px, remove when back to top, smooth transition.", "rows": 16, "marks": 10, "patterns": [["/position\\s*:\\s*sticky/i",2],["/top\\s*:\\s*0/i",1],["/addEventListener\\s*\\(\\s*[\"']scroll/i",1],["/scrollY|pageYOffset/i",2],["/100/i",1],["/classList\\.(add|toggle|remove)/i",1],["/transition/i",1],["/shrunk/i",1]] },
-        { "id": "fd2", "label": "Task 2 — Lazy-loaded images with IntersectionObserver", "prompt": "Use IntersectionObserver to set src=data-src when image enters viewport, unobserve after loading, fallback to loading all if unavailable.", "rows": 18, "marks": 10, "patterns": [["/IntersectionObserver/i",2],["/data-src|dataset\\.src/i",2],["/\\.observe/i",1],["/\\.unobserve/i",1],["/isIntersecting|intersectionRatio/i",1],["/typeof\\s+IntersectionObserver/i",2],["/querySelectorAll/i",1]] }
+        {
+          "id": "fd1",
+          "label": "Task 1 — Sticky shrink-on-scroll header",
+          "prompt": "Write CSS+JS: header sticky top, add 'shrunk' class after scrolling 100px, remove when back to top, smooth transition.",
+          "rows": 16,
+          "marks": 10,
+          "patterns": [
+            [
+              "/position\\s*:\\s*sticky/i",
+              2
+            ],
+            [
+              "/top\\s*:\\s*0/i",
+              1
+            ],
+            [
+              "/addEventListener\\s*\\(\\s*[\"']scroll/i",
+              1
+            ],
+            [
+              "/scrollY|pageYOffset/i",
+              2
+            ],
+            [
+              "/100/i",
+              1
+            ],
+            [
+              "/classList\\.(add|toggle|remove)/i",
+              1
+            ],
+            [
+              "/transition/i",
+              1
+            ],
+            [
+              "/shrunk/i",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "fd2",
+          "label": "Task 2 — Lazy-loaded images with IntersectionObserver",
+          "prompt": "Use IntersectionObserver to set src=data-src when image enters viewport, unobserve after loading, fallback to loading all if unavailable.",
+          "rows": 18,
+          "marks": 10,
+          "patterns": [
+            [
+              "/IntersectionObserver/i",
+              2
+            ],
+            [
+              "/data-src|dataset\\.src/i",
+              2
+            ],
+            [
+              "/\\.observe/i",
+              1
+            ],
+            [
+              "/\\.unobserve/i",
+              1
+            ],
+            [
+              "/isIntersecting|intersectionRatio/i",
+              1
+            ],
+            [
+              "/typeof\\s+IntersectionObserver/i",
+              2
+            ],
+            [
+              "/querySelectorAll/i",
+              1
+            ]
+          ]
+        }
       ]
     },
     {
-      "id": "E", "type": "choice-essay", "title": "Section E — Long Answer (choose one)", "marksLine": "10 marks",
+      "id": "E",
+      "type": "choice-essay",
+      "title": "Section E — Long Answer (choose one)",
+      "marksLine": "10 marks",
       "options": [
-        { "id": "option1", "title": "Option 1 — CSS Architecture for Maintainability", "text": "Discuss BEM naming, utility classes, CSS custom properties, and separation of concerns. Give a short BEM vs naive code example.", "marks": 10 },
-        { "id": "option2", "title": "Option 2 — Web Accessibility in Practice", "text": "Explain the four WCAG principles and illustrate each with a concrete practice. Give one example of failing code and how to fix it.", "marks": 10 }
+        {
+          "id": "option1",
+          "title": "Option 1 — CSS Architecture for Maintainability",
+          "text": "Discuss BEM naming, utility classes, CSS custom properties, and separation of concerns. Give a short BEM vs naive code example.",
+          "marks": 10
+        },
+        {
+          "id": "option2",
+          "title": "Option 2 — Web Accessibility in Practice",
+          "text": "Explain the four WCAG principles and illustrate each with a concrete practice. Give one example of failing code and how to fix it.",
+          "marks": 10
+        }
       ]
     }
-  ]
+  ],
+  "accessCode": "FS2026"
 }
