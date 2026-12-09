@@ -31,9 +31,10 @@
   .scenario-box{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;
                 padding:14px 18px;margin:0 0 14px;white-space:pre-line}
   label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
-  input[type=text]{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);
-                   border-radius:8px;background:#fff;color:var(--ink)}
-  input[type=text]:focus,textarea:focus{outline:2px solid #bfd3ff;border-color:var(--accent)}
+  input[type=text],input[type=password]{width:100%;padding:12px 14px;font-size:16px;
+                   border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=password]:focus,textarea:focus{
+    outline:2px solid #bfd3ff;border-color:var(--accent)}
   textarea{width:100%;padding:12px 14px;font:inherit;font-size:15px;border:1px solid var(--line);
            border-radius:8px;resize:vertical;background:#fff;color:var(--ink)}
   button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:12px 20px;border:1px solid transparent}
@@ -81,6 +82,7 @@
   .exam-card:hover{background:#f7f9fb;border-color:var(--accent)}
   .exam-card h3{margin:0 0 4px;font-size:17px;color:var(--accent)}
   .exam-card p{margin:0}
+  .lock{display:inline-block;margin-left:6px;color:var(--warn);font-size:13px}
   @media (max-width:560px){ .exam-bar{position:static} h1{font-size:21px} }
 </style>
 </head>
@@ -94,6 +96,18 @@
     <div id="pickerList" class="picker-list"><p class="small">Loading exams…</p></div>
   </section>
 
+  <!-- ============ PASSWORD ============ -->
+  <section id="passwordScreen" class="card" hidden>
+    <h1 id="passwordExamTitle">Exam access</h1>
+    <p class="sub" id="passwordExamSub"></p>
+    <label for="passwordInput">Access code</label>
+    <input id="passwordInput" type="password" autocomplete="off" spellcheck="false"
+           placeholder="Enter the access code given by your instructor">
+    <p id="passwordError" class="error" hidden></p>
+    <p style="margin:16px 0 0"><button id="passwordSubmitBtn" class="primary">Unlock exam</button></p>
+    <p class="small">The access code is provided by your instructor. If you don't have one, contact them.</p>
+  </section>
+
   <!-- ============ START ============ -->
   <section id="startScreen" class="card" hidden>
     <h1 id="examTitle">Exam</h1>
@@ -101,13 +115,7 @@
 
     <div class="notice">
       <strong>Before you begin — read this</strong>
-      <ul id="stdInstructions">
-        <li>The exam submits automatically when time is up.</li>
-        <li>This window is monitored. Switching tabs or apps, leaving fullscreen, or opening developer tools are recorded as <strong>integrity violations</strong>. <strong>3 violations ends your exam.</strong></li>
-        <li>Right-click, copy, paste, refresh, printing, and browser back/forward are disabled.</li>
-        <li>Do not close this tab. Answers are saved as you type, and the timer continues.</li>
-        <li>Best used on a desktop or laptop with a reliable connection.</li>
-      </ul>
+      <ul id="stdInstructions"></ul>
       <ul id="examInstructions"></ul>
     </div>
 
@@ -132,9 +140,8 @@
 
   <!-- ============ ERROR ============ -->
   <section id="errorScreen" class="card" hidden>
-    <h1>Unable to load the exam</h1>
+    <h1>Unable to open this exam</h1>
     <p class="sub" id="errorMessage"></p>
-    <p class="small">If you opened this page by double-clicking the file, serve it over HTTP instead (GitHub Pages, or a local server such as <code>npx serve</code>).</p>
     <p><a href="./" class="small">Back to exam picker</a></p>
   </section>
 
@@ -192,7 +199,8 @@
    1. CONFIG
    ===================================================================== */
 const CONFIG = {
-  MAX_VIOLATIONS: 3,
+  MAX_VIOLATIONS_STANDARD: 3,
+  MAX_VIOLATIONS_CISCO: 1,
   VIOLATION_DEBOUNCE_MS: 1200,
   BLOCK_PASTE_IN_TEXTAREAS: true,
   SUBMIT_URL: ""
@@ -218,7 +226,6 @@ let timerHandle = null;
 let bannerTimer = null;
 
 const LS = { active: "", answers: "", final: "" };
-
 function initLSKeys(examId) {
   LS.active = "fs_exam_active_" + examId;
   LS.answers = "fs_exam_answers_" + examId;
@@ -236,7 +243,6 @@ function hashString(str) {
   }
   return h >>> 0;
 }
-
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
@@ -246,7 +252,6 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 function seededShuffle(arr, rnd) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -255,11 +260,9 @@ function seededShuffle(arr, rnd) {
   }
   return a;
 }
-
 function seedFor(sectionId) {
   return hashString(state.name + "|" + state.startedAt + "|" + sectionId) >>> 0;
 }
-
 function fmtClock(msLeft) {
   const s = Math.max(0, Math.ceil(msLeft / 1000));
   const h = Math.floor(s / 3600);
@@ -268,7 +271,6 @@ function fmtClock(msLeft) {
   if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
   return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
 }
-
 function showBanner(message, kind, ms) {
   const b = document.getElementById("banner");
   b.textContent = message;
@@ -277,18 +279,42 @@ function showBanner(message, kind, ms) {
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(() => { b.hidden = true; }, ms || 5000);
 }
-
 function guardsActive() {
   return lockdownActive && !finalized;
 }
-
 function hideAll() {
-  ["pickerScreen", "startScreen", "resumeScreen", "errorScreen", "examScreen", "receiptScreen"]
+  ["pickerScreen", "passwordScreen", "startScreen", "resumeScreen",
+   "errorScreen", "examScreen", "receiptScreen"]
     .forEach(id => { document.getElementById(id).hidden = true; });
 }
 
+async function sha256Hex(text) {
+  try {
+    const buf = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(digest))
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("");
+  } catch (e) {
+    return null;
+  }
+}
+
+async function verifyAccessCode(exam, entered) {
+  const trimmed = String(entered || "").trim();
+  if (!trimmed) return false;
+  if (exam.accessCodeHash) {
+    const hash = await sha256Hex(trimmed.toLowerCase());
+    return hash && hash.toLowerCase() === String(exam.accessCodeHash).toLowerCase();
+  }
+  if (exam.accessCode) {
+    return trimmed.toLowerCase() === String(exam.accessCode).toLowerCase();
+  }
+  return true;
+}
+
 /* =====================================================================
-   4. DYNAMIC SECTION RENDERING
+   4. RENDER
    ===================================================================== */
 function renderSections() {
   const wrap = document.getElementById("sectionsWrap");
@@ -316,7 +342,6 @@ function renderSections() {
       p.textContent = section.instructions;
       sEl.appendChild(p);
     }
-
     if (section.scenario) {
       const box = document.createElement("div");
       box.className = "scenario-box";
@@ -325,16 +350,14 @@ function renderSections() {
     }
 
     const rnd = mulberry32(seedFor(section.id));
-
     switch (section.type) {
-      case "mcq":         renderMcq(sEl, section, rnd); break;
-      case "short":       renderShort(sEl, section); break;
-      case "scenario":    renderScenarioParts(sEl, section); break;
-      case "essay":       renderEssay(sEl, section); break;
-      case "choice-essay":renderChoiceEssay(sEl, section); break;
-      default:            console.warn("Unknown section type:", section.type);
+      case "mcq":          renderMcq(sEl, section, rnd); break;
+      case "short":        renderShort(sEl, section); break;
+      case "scenario":     renderScenarioParts(sEl, section); break;
+      case "essay":        renderEssay(sEl, section); break;
+      case "choice-essay": renderChoiceEssay(sEl, section); break;
+      default:             console.warn("Unknown section type:", section.type);
     }
-
     wrap.appendChild(sEl);
   });
 }
@@ -538,7 +561,6 @@ function collectAnswers() {
 function persistAnswers() {
   try { localStorage.setItem(LS.answers, JSON.stringify(collectAnswers())); } catch (e) {}
 }
-
 function persistActive() {
   try {
     localStorage.setItem(LS.active, JSON.stringify({
@@ -549,7 +571,6 @@ function persistActive() {
     }));
   } catch (e) {}
 }
-
 function restoreAnswers() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS.answers) || "null"); } catch (e) {}
@@ -604,7 +625,6 @@ function countProgress() {
 
   return { answered: answered, total: total, unanswered: total - answered };
 }
-
 function updateProgress() {
   const p = countProgress();
   document.getElementById("answeredCount").textContent =
@@ -619,7 +639,6 @@ function startTimer() {
   tick();
   timerHandle = setInterval(tick, 250);
 }
-
 function tick() {
   if (finalized) return;
   const msLeft = state.deadlineTs - Date.now();
@@ -640,8 +659,11 @@ function tick() {
 function renderViolationCount() {
   const el = document.getElementById("violCount");
   const n = state.violations.length;
-  el.textContent = n + " / " + CONFIG.MAX_VIOLATIONS;
-  el.className = "badge" + (n === 0 ? "" : n >= CONFIG.MAX_VIOLATIONS - 1 ? " danger" : " warn");
+  const max = state.exam && state.exam.lockdown === "cisco"
+    ? CONFIG.MAX_VIOLATIONS_CISCO
+    : CONFIG.MAX_VIOLATIONS_STANDARD;
+  el.textContent = n + " / " + max;
+  el.className = "badge" + (n === 0 ? "" : n >= max - 1 ? " danger" : " warn");
 }
 
 function registerViolation(type, message) {
@@ -658,15 +680,33 @@ function registerViolation(type, message) {
   persistActive();
   renderViolationCount();
 
-  const remaining = CONFIG.MAX_VIOLATIONS - state.violations.length;
+  const isCisco = state.exam.lockdown === "cisco";
+  const maxViolations = isCisco ? CONFIG.MAX_VIOLATIONS_CISCO : CONFIG.MAX_VIOLATIONS_STANDARD;
+  const remaining = maxViolations - state.violations.length;
+
   if (remaining <= 0) {
-    finalizeExam({
-      auto: true,
-      reason: "Exam terminated after " + CONFIG.MAX_VIOLATIONS + " integrity violations."
-    });
+    const reason = isCisco
+      ? "CISCO LOCKDOWN: " + describeViolationType(type) + " Exam auto-submitted."
+      : "Exam terminated after " + CONFIG.MAX_VIOLATIONS_STANDARD + " integrity violations.";
+    finalizeExam({ auto: true, reason: reason });
     return;
   }
-  showBanner(message + " Violation " + state.violations.length + " of " + CONFIG.MAX_VIOLATIONS + ".", "warning", 6000);
+
+  const msg = isCisco
+    ? "CISCO LOCKDOWN: " + message + " This is your ONLY warning — next time the exam ends immediately."
+    : message + " Violation " + state.violations.length + " of " + CONFIG.MAX_VIOLATIONS_STANDARD + ".";
+  showBanner(msg, "warning", 6000);
+}
+
+function describeViolationType(type) {
+  switch (type) {
+    case "window_blur":     return "Window lost focus (notification, app switch, or another window).";
+    case "tab_hidden":      return "Tab switched.";
+    case "fullscreen_exit": return "Fullscreen exited.";
+    default:
+      if (type.indexOf("forbidden_key_") === 0) return "Forbidden keyboard shortcut (" + type.replace("forbidden_key_", "") + ").";
+      return "Prohibited action detected.";
+  }
 }
 
 /* =====================================================================
@@ -700,9 +740,14 @@ function installGuards() {
       (e.metaKey && e.altKey && /^[ijcu]$/i.test(k)) ||
       (ctrl && /^[ups]$/i.test(k)) ||
       (ctrl && (k === "w" || k === "W"));
+
     if (blocked) {
-      e.preventDefault(); e.stopPropagation();
+      e.preventDefault();
+      e.stopPropagation();
       showBanner("That action is disabled during the exam.", "warning");
+      if (state.exam.lockdown === "cisco") {
+        registerViolation("forbidden_key_" + k, "Forbidden keyboard shortcut attempted.");
+      }
     }
   });
 
@@ -750,16 +795,15 @@ function installGuards() {
     return "";
   });
 
-  // Delegated autosave for all inputs/textareas inside the exam body
   document.addEventListener("input", (e) => {
-    if (!finalized || !guardsActive()) return;
+    if (!guardsActive()) return;
     if (e.target.closest && e.target.closest("#examBody")) {
       persistAnswers();
       updateProgress();
     }
   });
   document.addEventListener("change", (e) => {
-    if (!finalized || !guardsActive()) return;
+    if (!guardsActive()) return;
     if (e.target.closest && e.target.closest("#examBody")) {
       if (e.target.name && e.target.name.endsWith("_choice")) updateChoicePlaceholders();
       persistAnswers();
@@ -814,7 +858,104 @@ async function beginExam(opts) {
 }
 
 /* =====================================================================
-   11. FINALISE
+   11. AUTO-GRADER
+   ===================================================================== */
+function gradeExam(answers, exam) {
+  const result = { score: 0, maxScore: 0, percentage: 0, breakdown: [] };
+
+  exam.sections.forEach(section => {
+    if (section.type === "mcq") {
+      section.questions.forEach(q => {
+        const marks = q.marks || 2;
+        result.maxScore += marks;
+        const ans = answers.mcq.find(a => a.id === q.id);
+        const correct = ans && ans.selected === q.answer;
+        const awarded = correct ? marks : 0;
+        result.score += awarded;
+        result.breakdown.push({ section: section.title, id: q.id, type: "mcq", correct, awarded, max: marks });
+      });
+    }
+
+    if (section.type === "short") {
+      section.questions.forEach(q => {
+        const marks = q.marks || 5;
+        result.maxScore += marks;
+        const text = (answers.written[q.id] || "").toLowerCase();
+        const kws = (q.keywords || []).map(k => k.toLowerCase());
+        const matched = kws.filter(k => text.includes(k)).length;
+        const need = q.minKeywords || Math.max(1, Math.ceil(kws.length * 0.5));
+        let awarded = 0;
+        if (matched >= need) awarded = marks;
+        else if (kws.length > 0) awarded = Math.round((matched / kws.length) * marks);
+        result.score += awarded;
+        result.breakdown.push({ section: section.title, id: q.id, type: "short", matched, need, awarded, max: marks });
+      });
+    }
+
+    if (section.type === "scenario" && Array.isArray(section.parts)) {
+  section.parts.forEach(p => {
+    const marks = p.marks || 5;
+    result.maxScore += marks;
+    const code = answers.written[p.id] || "";
+
+    // NEW: no patterns → treat as manual review
+    if (!p.patterns || p.patterns.length === 0) {
+      result.breakdown.push({
+        section: section.title, id: p.id, type: "scenario",
+        awarded: null, max: marks, pendingManualReview: true
+      });
+      return;
+    }
+
+    let awarded = 0;
+    const hits = [];
+    p.patterns.forEach((pattern, i) => {
+      let regex = null, weight = 1;
+      if (Array.isArray(pattern)) { regex = pattern[0]; weight = pattern[1] || 1; }
+      else { regex = pattern; }
+      try {
+        const re = new RegExp(regex, "i");
+        if (re.test(code)) { awarded += weight; hits.push(i + 1); }
+      } catch (e) {}
+    });
+    awarded = Math.min(awarded, marks);
+    result.score += awarded;
+    result.breakdown.push({ section: section.title, id: p.id, type: "scenario", hits, awarded, max: marks });
+  });
+}
+
+    if (section.type === "essay" && Array.isArray(section.prompts)) {
+      section.prompts.forEach(p => {
+        const marks = p.marks || 10;
+        result.maxScore += marks;
+        result.breakdown.push({
+          section: section.title, id: p.id, type: "essay",
+          awarded: null, max: marks, pendingManualReview: true
+        });
+      });
+    }
+
+    if (section.type === "choice-essay" && Array.isArray(section.options)) {
+      const chosenId = answers.choices[section.id];
+      const chosenOpt = section.options.find(o => o.id === chosenId);
+      const marks = chosenOpt ? (chosenOpt.marks || 10) : (section.options[0].marks || 10);
+      result.maxScore += marks;
+      result.breakdown.push({
+        section: section.title, id: section.id, type: "choice-essay",
+        chosen: chosenId, awarded: null, max: marks, pendingManualReview: true
+      });
+    }
+  });
+
+  const gradedMax = result.breakdown.filter(b => b.awarded !== null).reduce((s, b) => s + b.max, 0);
+  const gradedScore = result.breakdown.filter(b => b.awarded !== null).reduce((s, b) => s + b.awarded, 0);
+  result.percentage = gradedMax > 0 ? Math.round((gradedScore / gradedMax) * 100) : 0;
+
+  return result;
+}
+
+/* =====================================================================
+   12. FINALISE
    ===================================================================== */
 async function finalizeExam(opts) {
   opts = opts || {};
@@ -823,6 +964,8 @@ async function finalizeExam(opts) {
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
 
   const answers = collectAnswers();
+  const grade = gradeExam(answers, state.exam);
+
   const record = {
     examId: state.exam.examId,
     exam: state.exam.title,
@@ -836,6 +979,8 @@ async function finalizeExam(opts) {
     reason: opts.reason || "Submitted by candidate",
     integrityViolations: state.violations,
     violationCount: state.violations.length,
+    lockdownMode: state.exam.lockdown || "standard",
+    autoGrade: grade,
     answers: answers
   };
 
@@ -894,6 +1039,22 @@ function showReceipt(record, auto, reason) {
     const dd = document.createElement("dd"); dd.textContent = pair[1];
     dl.appendChild(dt); dl.appendChild(dd);
   });
+
+  if (record.autoGrade) {
+    const g = record.autoGrade;
+    const dt1 = document.createElement("dt"); dt1.textContent = "Auto grade";
+    const dd1 = document.createElement("dd");
+    dd1.innerHTML = "<strong>" + g.score + " / " + g.maxScore + " (" + g.percentage + "%)</strong>";
+    dl.appendChild(dt1); dl.appendChild(dd1);
+
+    if (g.breakdown.some(b => b.pendingManualReview)) {
+      const dt2 = document.createElement("dt"); dt2.textContent = "Note";
+      const dd2 = document.createElement("dd");
+      dd2.textContent = "Essays require manual review — the score above excludes pending items.";
+      dl.appendChild(dt2); dl.appendChild(dd2);
+    }
+  }
+
   if (record.violationCount > 0) {
     const dt = document.createElement("dt"); dt.textContent = "Violation log";
     const dd = document.createElement("dd");
@@ -907,11 +1068,28 @@ function showReceipt(record, auto, reason) {
 }
 
 /* =====================================================================
-   12. START / RESUME SCREENS
+   13. START / RESUME
    ===================================================================== */
 function setupStartScreen() {
   document.getElementById("examTitle").textContent = state.exam.title;
   document.getElementById("examSubtitle").textContent = state.exam.subtitle || "";
+
+  const stdList = document.getElementById("stdInstructions");
+  stdList.textContent = "";
+  const max = state.exam.lockdown === "cisco" ? 1 : 3;
+  const std = [
+    "The exam submits automatically when time is up.",
+    "This window is monitored. Switching tabs or apps, leaving fullscreen, or opening developer tools are recorded as integrity violations. " +
+      max + (max === 1 ? " violation ends" : " violations end") + " your exam.",
+    "Right-click, copy, paste, refresh, printing, and browser back/forward are disabled.",
+    "Do not close this tab. Answers are saved as you type, and the timer continues.",
+    "Best used on a desktop or laptop with a reliable connection."
+  ];
+  std.forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    stdList.appendChild(li);
+  });
 
   const customList = document.getElementById("examInstructions");
   customList.textContent = "";
@@ -924,16 +1102,14 @@ function setupStartScreen() {
 
 function showResume(active) {
   document.getElementById("resumeName").textContent = active.name;
-  document.getElementById("resumeTime").textContent =
-    fmtClock(active.deadlineTs - Date.now()) + " remaining";
-  document.getElementById("resumeSub").textContent =
-    state.exam.title + " — session in progress.";
+  document.getElementById("resumeTime").textContent = fmtClock(active.deadlineTs - Date.now()) + " remaining";
+  document.getElementById("resumeSub").textContent = state.exam.title + " — session in progress.";
   hideAll();
   document.getElementById("resumeScreen").hidden = false;
 }
 
 /* =====================================================================
-   13. PICKER
+   14. PICKER
    ===================================================================== */
 async function showPicker() {
   hideAll();
@@ -950,13 +1126,29 @@ async function showPicker() {
     const res = await fetch("exams/manifest.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const manifest = await res.json();
+    const visible = manifest.filter(item => !item.hidden);
+
     list.textContent = "";
-    manifest.forEach(exam => {
+    if (visible.length === 0) {
+      const p = document.createElement("p");
+      p.className = "small";
+      p.textContent = "No exams are currently available. Contact your instructor.";
+      list.appendChild(p);
+      return;
+    }
+
+    visible.forEach(exam => {
       const a = document.createElement("a");
       a.className = "exam-card";
       a.href = "?exam=" + encodeURIComponent(exam.id);
       const h3 = document.createElement("h3");
       h3.textContent = exam.title;
+      if (exam.accessCode || exam.accessCodeHash) {
+        const lock = document.createElement("span");
+        lock.className = "lock";
+        lock.textContent = "🔒 access code required";
+        h3.appendChild(lock);
+      }
       a.appendChild(h3);
       if (exam.subtitle) {
         const p = document.createElement("p");
@@ -982,7 +1174,128 @@ function showError(message) {
 }
 
 /* =====================================================================
-   14. UI WIRING
+   15. ACCESS CONTROL
+   ===================================================================== */
+function isUnlocked(examId) {
+  try { return sessionStorage.getItem("fs_unlocked_" + examId) === "1"; }
+  catch (e) { return false; }
+}
+function markUnlocked(examId) {
+  try { sessionStorage.setItem("fs_unlocked_" + examId, "1"); } catch (e) {}
+}
+function needsAccessCode(exam) {
+  return !!(exam.accessCode || exam.accessCodeHash);
+}
+
+function checkAvailability(exam) {
+  const now = Date.now();
+  if (exam.availableFrom) {
+    const from = new Date(exam.availableFrom).getTime();
+    if (now < from) {
+      return {
+        ok: false,
+        reason: "This exam is not yet available. It opens " + new Date(exam.availableFrom).toLocaleString() + "."
+      };
+    }
+  }
+  if (exam.availableUntil) {
+    const until = new Date(exam.availableUntil).getTime();
+    if (now > until) {
+      return {
+        ok: false,
+        reason: "This exam is now closed. It closed " + new Date(exam.availableUntil).toLocaleString() + "."
+      };
+    }
+  }
+  return { ok: true };
+}
+
+function showPasswordPrompt(exam) {
+  hideAll();
+  document.getElementById("passwordScreen").hidden = false;
+  document.getElementById("passwordExamTitle").textContent = exam.title;
+  document.getElementById("passwordExamSub").textContent =
+    exam.subtitle || "Enter the access code to begin.";
+
+  const input = document.getElementById("passwordInput");
+  const err = document.getElementById("passwordError");
+  const btn = document.getElementById("passwordSubmitBtn");
+
+  err.textContent = "Incorrect access code. Try again.";
+  err.hidden = false;
+  input.select();
+  input.value = "";       // ← optional: force re-entry
+  setTimeout(() => input.focus(), 50);
+
+  // Clone the button so previous listeners don't stack up across prompts.
+  // From here on, newBtn is the ONLY valid reference to the visible button.
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+
+  const submit = async () => {
+    newBtn.disabled = true;                        // ← newBtn, not btn
+    try {
+      const ok = await verifyAccessCode(exam, input.value);
+      if (ok) {
+        markUnlocked(exam.examId);
+        proceedWithExam(exam);
+      } else {
+        err.textContent = "Incorrect access code. Try again.";
+        err.hidden = false;
+        input.value = "";
+        input.select();
+      }
+    } finally {
+      newBtn.disabled = false;                     // ← newBtn, not btn
+    }
+  };
+
+  newBtn.addEventListener("click", submit);
+
+  input.onkeydown = (e) => {
+    if (e.key === "Enter") { e.preventDefault(); submit(); }
+  };
+}
+
+/* ---- proceedWithExam stays at TOP-LEVEL so boot() can call it ---- */
+function proceedWithExam(examData) {
+  state.exam = examData;
+  initLSKeys(examData.examId);
+  setupStartScreen();
+
+  let finalRecord = null, active = null;
+  try { finalRecord = JSON.parse(localStorage.getItem(LS.final) || "null"); } catch (e) {}
+  try { active = JSON.parse(localStorage.getItem(LS.active) || "null"); } catch (e) {}
+
+  if (finalRecord) {
+    state.name = finalRecord.candidate || "";
+    showReceipt(finalRecord, finalRecord.autoSubmitted, finalRecord.reason);
+    return;
+  }
+
+  if (active && active.deadlineTs > Date.now()) {
+    showResume(active);
+    return;
+  }
+
+  if (active) {
+    state.name = active.name;
+    state.startedAt = active.startedAt;
+    state.deadlineTs = active.deadlineTs;
+    state.violations = active.violations || [];
+    document.getElementById("bodyTitle").textContent = state.exam.title;
+    document.getElementById("bodySub").textContent = state.exam.subtitle || "";
+    renderSections();
+    restoreAnswers();
+    finalizeExam({ auto: true, reason: "Session time expired while the exam was closed." });
+    return;
+  }
+
+  hideAll();
+  document.getElementById("startScreen").hidden = false;
+}
+/* =====================================================================
+   16. UI WIRING
    ===================================================================== */
 document.getElementById("startBtn").addEventListener("click", () => {
   const name = document.getElementById("nameInput").value.trim();
@@ -1062,13 +1375,13 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
 });
 
 /* =====================================================================
-   15. BOOT
+   17. BOOT
    ===================================================================== */
 async function boot() {
   installGuards();
 
   if (location.protocol === "file:") {
-    showError("This page must be served over HTTP/HTTPS. Upload it to GitHub Pages, or run a local server such as `npx serve`.");
+    showError("This page must be served over HTTP/HTTPS. Upload it to GitHub Pages, or run a local server such as npx serve.");
     return;
   }
 
@@ -1092,41 +1405,18 @@ async function boot() {
     return;
   }
 
-  state.exam = examData;
-  initLSKeys(examData.examId);
-  setupStartScreen();
+  // Layer 1 — availability window
+  const availability = checkAvailability(examData);
+  if (!availability.ok) { showError(availability.reason); return; }
 
-  let finalRecord = null, active = null;
-  try { finalRecord = JSON.parse(localStorage.getItem(LS.final) || "null"); } catch (e) {}
-  try { active = JSON.parse(localStorage.getItem(LS.active) || "null"); } catch (e) {}
-
-  if (finalRecord) {
-    state.name = finalRecord.candidate || "";
-    showReceipt(finalRecord, finalRecord.autoSubmitted, finalRecord.reason);
+  // Layer 2 — access code
+  if (needsAccessCode(examData) && !isUnlocked(examData.examId)) {
+    showPasswordPrompt(examData);
     return;
   }
 
-  if (active && active.deadlineTs > Date.now()) {
-    showResume(active);
-    return;
-  }
-
-  if (active) {
-    // Session expired while page was closed — restore and submit what was saved.
-    state.name = active.name;
-    state.startedAt = active.startedAt;
-    state.deadlineTs = active.deadlineTs;
-    state.violations = active.violations || [];
-    document.getElementById("bodyTitle").textContent = state.exam.title;
-    document.getElementById("bodySub").textContent = state.exam.subtitle || "";
-    renderSections();
-    restoreAnswers();
-    finalizeExam({ auto: true, reason: "Session time expired while the exam was closed." });
-    return;
-  }
-
-  hideAll();
-  document.getElementById("startScreen").hidden = false;
+  // Layer 3 — proceed
+  proceedWithExam(examData);
 }
 
 boot();
